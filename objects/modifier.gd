@@ -6,7 +6,8 @@ enum Type
 {
 	Flat,
 	Pct,
-	Switch
+	Switch,
+	Add
 }
 
 var source

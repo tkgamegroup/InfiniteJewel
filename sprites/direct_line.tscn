@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://8rysalfe1j6g"]
+
+[ext_resource type="Texture2D" uid="uid://d2hdih567glps" path="res://images/direct_line.png" id="1_4g13p"]
+
+[node name="DirectLine" type="Line2D" unique_id=1583556901]
+texture_repeat = 2
+texture = ExtResource("1_4g13p")
+texture_mode = 1

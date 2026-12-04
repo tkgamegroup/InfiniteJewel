@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://blev6leed17gg" path="res://uis/talent.gd" id="1_rydx6"]
 [ext_resource type="Texture2D" uid="uid://ba131eh356hwj" path="res://images/talent_dummy.png" id="2_4mjps"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuqvo"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 1
@@ -11,12 +14,11 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 1, 1, 1)
 
-[node name="Talent" type="Control" unique_id=1048144208 node_paths=PackedStringArray("frame", "button", "txt")]
+[node name="Talent" type="Panel" unique_id=705810790 node_paths=PackedStringArray("frame", "button", "txt")]
 custom_minimum_size = Vector2(42, 69)
-layout_mode = 3
-anchors_preset = 0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_right = 42.0
+offset_bottom = 69.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xuqvo")
 script = ExtResource("1_rydx6")
 frame = NodePath("VBoxContainer/PanelContainer")
 button = NodePath("VBoxContainer/PanelContainer/Button")

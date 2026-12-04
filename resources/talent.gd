@@ -10,7 +10,7 @@ const type_name : StringName = &"Talent"
 @export var description : String
 @export var max_lv : int = 1
 @export var costs : Array[int]
-@export var dependency : String
+@export var prerequisite : String
 @export var spell_name : String
 
 var spell : Spell
@@ -39,11 +39,14 @@ func next_lv_cost():
 func is_prerequisites_met():
 	if row > 0 && G.talent_tree.spent_points < 5 * row:
 		return false
-	if !dependency.is_empty():
-		var dep = G.talent_tree.find_data(dependency)
-		if dep && dep.lv == 0:
+	if !prerequisite.is_empty():
+		var pre = G.talent_tree.find_data(prerequisite)
+		if pre && pre.lv == 0:
 			return false
 	return true
+
+func get_display_name():
+	return name
 
 func get_description(lv : int) -> String:
 	if lv == -1:

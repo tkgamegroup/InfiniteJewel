@@ -28,13 +28,13 @@ func _ready() -> void:
 	button.mouse_entered.connect(func():
 		if is_button:
 			self.self_modulate.a = 1.0
-		var text = obj.get_description(-1)
+		var text = obj.get_display_name() + "\n" + obj.get_description(-1)
 		if !extra_tooltip_cb.is_null():
 			text += extra_tooltip_cb.call()
-		G.hover_ui.txt.text = text
+		G.hover_ui.set_text(text)
 	)
 	button.mouse_exited.connect(func():
 		if is_button:
 			self.self_modulate.a = 0.0
-		G.hover_ui.txt.text = ""
+		G.hover_ui.set_text("")
 	)

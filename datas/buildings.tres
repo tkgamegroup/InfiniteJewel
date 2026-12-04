@@ -4,19 +4,66 @@
 [ext_resource type="Script" uid="uid://bjwgs0q2i0vgo" path="res://resources/product.gd" id="3_ou7ff"]
 [ext_resource type="Script" uid="uid://da8m32nmdf61p" path="res://resources/building_datas.gd" id="5_rqvk7"]
 
+[sub_resource type="Resource" id="Resource_pj4ec"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot1"
+duration = 60
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_on0h5"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot2"
+building_lv = 2
+duration = 50
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_eupy7"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot3"
+building_lv = 3
+duration = 40
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_bsuei"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot4"
+building_lv = 4
+duration = 30
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_ou7ff"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot5"
+building_lv = 5
+duration = 20
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_7s7pe"]
+script = ExtResource("3_ou7ff")
+type_name = &"Spell"
+name = "shoot6"
+building_lv = 6
+duration = 10
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_3uswt"]
+script = ExtResource("1_ou7ff")
+name = "Watchtower"
+max_lv = 6
+upgrade_cost = Array[int]([300, 600, 1500, 3600, 8000])
+products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_pj4ec"), SubResource("Resource_on0h5"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe")])
+metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
+
 [sub_resource type="Resource" id="Resource_getpj"]
 script = ExtResource("3_ou7ff")
 type_name = &"Item"
 name = "Bomb"
 duration = 150
-metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
-
-[sub_resource type="Resource" id="Resource_d13ii"]
-script = ExtResource("3_ou7ff")
-type_name = &"Spell"
-name = "upgrade"
-index = 13
-duration = 500
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
 [sub_resource type="Resource" id="Resource_rk8ai"]
@@ -28,15 +75,7 @@ building_lv = 2
 duration = 1200
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
-[sub_resource type="Resource" id="Resource_eupy7"]
-script = ExtResource("3_ou7ff")
-type_name = &"Spell"
-name = "upgrade"
-index = 13
-duration = 500
-metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
-
-[sub_resource type="Resource" id="Resource_bsuei"]
+[sub_resource type="Resource" id="Resource_cpyem"]
 script = ExtResource("3_ou7ff")
 type_name = &"Item"
 name = "C4"
@@ -44,23 +83,23 @@ building_lv = 3
 duration = 150
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
-[sub_resource type="Resource" id="Resource_mxwlr"]
+[sub_resource type="Resource" id="Resource_lrp5b"]
 script = ExtResource("3_ou7ff")
-type_name = &"Spell"
-name = "upgrade"
-index = 13
-building_lv = 2
-duration = 700
+type_name = &"Tech"
+name = "Bronze Arrow"
+duration = 100
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
 [sub_resource type="Resource" id="Resource_y6ced"]
 script = ExtResource("1_ou7ff")
 name = "Workshop"
 description = "Produce bombs, etc."
-products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_getpj"), SubResource("Resource_d13ii"), SubResource("Resource_rk8ai"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_mxwlr")])
+max_lv = 3
+upgrade_duration = Array[int]([500, 700])
+products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_getpj"), SubResource("Resource_rk8ai"), SubResource("Resource_cpyem"), SubResource("Resource_lrp5b")])
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
-[sub_resource type="Resource" id="Resource_ou7ff"]
+[sub_resource type="Resource" id="Resource_rqvk7"]
 script = ExtResource("3_ou7ff")
 type_name = &"Item"
 name = "Flag"
@@ -71,20 +110,52 @@ metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 script = ExtResource("1_ou7ff")
 name = "Tailor Shop"
 description = "Produce flags, etc."
-products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_ou7ff")])
+products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_rqvk7")])
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
-[sub_resource type="Resource" id="Resource_pj4ec"]
+[sub_resource type="Resource" id="Resource_f5cb6"]
 script = ExtResource("3_ou7ff")
-type_name = &"Spell"
-name = "shoot"
-duration = 60
+type_name = &"Tech"
+name = "Ruby Detection Reagent"
+duration = 6000
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
-[sub_resource type="Resource" id="Resource_3uswt"]
+[sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("3_ou7ff")
+type_name = &"Tech"
+name = "Heliodor Detection Reagent"
+cost = 2000
+duration = 4800
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_qsp4k"]
+script = ExtResource("3_ou7ff")
+type_name = &"Tech"
+name = "Emerald Detection Reagent"
+cost = 4000
+duration = 3600
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_kq58d"]
+script = ExtResource("3_ou7ff")
+type_name = &"Tech"
+name = "Sapphire Detection Reagent"
+cost = 6000
+duration = 2400
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_seu75"]
+script = ExtResource("3_ou7ff")
+type_name = &"Tech"
+name = "Amethyst Detection Reagent"
+cost = 8000
+duration = 1200
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_t5e6d"]
 script = ExtResource("1_ou7ff")
-name = "Watchtower"
-products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_pj4ec")])
+name = "Alchemy Workshop"
+products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_f5cb6"), SubResource("Resource_xuqvo"), SubResource("Resource_qsp4k"), SubResource("Resource_kq58d"), SubResource("Resource_seu75")])
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
 [sub_resource type="Resource" id="Resource_ryguw"]
@@ -94,26 +165,13 @@ name = "chain_lightning"
 duration = 180
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
-[sub_resource type="Resource" id="Resource_7s7pe"]
+[sub_resource type="Resource" id="Resource_kugiv"]
 script = ExtResource("1_ou7ff")
 name = "Shaman's Hut"
 products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_ryguw")])
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
-[sub_resource type="Resource" id="Resource_f5cb6"]
-script = ExtResource("3_ou7ff")
-type_name = &"Tech"
-name = "Ruby Detection Reagent"
-duration = 1200
-metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
-
-[sub_resource type="Resource" id="Resource_t5e6d"]
-script = ExtResource("1_ou7ff")
-name = "Alchemy Workshop"
-products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_f5cb6")])
-metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
-
 [resource]
 script = ExtResource("5_rqvk7")
-datas = Array[ExtResource("1_ou7ff")]([SubResource("Resource_y6ced"), SubResource("Resource_6pipo"), SubResource("Resource_3uswt"), SubResource("Resource_7s7pe"), SubResource("Resource_t5e6d")])
+datas = Array[ExtResource("1_ou7ff")]([SubResource("Resource_3uswt"), SubResource("Resource_y6ced"), SubResource("Resource_6pipo"), SubResource("Resource_t5e6d"), SubResource("Resource_kugiv")])
 metadata/_custom_type_script = "uid://da8m32nmdf61p"

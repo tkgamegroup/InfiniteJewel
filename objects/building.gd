@@ -1,4 +1,4 @@
-extends StatBlock
+extends Entity
 
 class_name Building
 
@@ -9,12 +9,12 @@ var res_id : int
 var is_enable : bool = false
 var products : Array[Product]
 var tasks : Array[BuildingTask]
-var lv : int = 1
+var lv : int = 0
 
 var ui : UiBuilding = null
 
 func _init() -> void:
-	init_attributes({&"production_time_decrease":0,&"research_time_decrease":0})
+	init_attributes({&"max_tasks":1,&"production_time_decrease":0,&"research_time_decrease":0,&"bonus_chance":0,&"power":0})
 
 func get_data() -> BuildingData:
 	if res_id == -1:
@@ -25,6 +25,8 @@ func setup(id : int):
 	assert(id != -1)
 	res_id = id
 	var d = get_data()
+	assert(d.upgrade_cost.is_empty() || d.upgrade_cost.size() == d.max_lv - 1)
+	assert(d.upgrade_duration.is_empty() || d.upgrade_duration.size() == d.max_lv - 1)
 	name = d.name
 	d.dummy.transfer_born_stats(self)
 
@@ -34,12 +36,32 @@ func enable():
 	is_enable = true
 	
 	G.enable_warehouse()
-	collect_products()
+	upgrade()
 	
 	ui.show()
 	ui.timer.start()
 
-func add_product(p : Product, idx : int):
+func upgrade():
+	lv += 1
+	G.prerequisites_changed = true
+	G.add_message("Building completed: %s LV.%d" % [name, lv])
+	
+	ui.update_title()
+	ui.update_product_list()
+
+func add_product(p : Product):
+	if p.type_name == &"Spell":
+		for i in products.size():
+			var pp = products[i]
+			if pp && pp.type_name == &"Spell":
+				if Spell.is_sucessor(pp.name, p.name):
+					p.index = pp.index
+					products[i] = null
+					break
+	if p.type_name == &"Tech":
+		var t = G.technologies.datas[p.id]
+		if !t.is_prerequisites_met() || t.acquired:
+			return
 	if p.index == -1:
 		var added = false
 		for i in products.size():
@@ -59,13 +81,19 @@ func collect_products():
 	var d = get_data()
 	for p in d.products:
 		if p.building_lv <= lv:
-			if p.type_name == &"Spell" && p.name == "upgrade" && p.building_lv < lv:
-				continue
-			if p.type_name == &"Tech" && G.technologies.datas[p.id].acquired:
-				continue
-			add_product(p, p.index)
-	
-	ui.update_product_list()
+			add_product(p)
+	if lv < d.max_lv:
+		var p = Product.new()
+		p.type_name = &"Spell"
+		p.name = "upgrade"
+		p.index = 13
+		p.building_lv = lv
+		if !d.upgrade_cost.is_empty():
+			p.cost = d.upgrade_cost[lv - 1]
+		if !d.upgrade_duration.is_empty():
+			p.duration = d.upgrade_duration[lv - 1]
+		p.id = 0
+		add_product(p)
 
 func get_duration(p : Product):
 	var ret = p.duration
@@ -88,11 +116,30 @@ func task_rewind(t : BuildingTask):
 func add_task(idx : int):
 	if products.size() <= idx:
 		return
-	if tasks.size() >= 1:
-		return
 	var p = products[idx]
 	if p == null:
 		return
+	if p.duration == 0:
+		if G.cost_money(p.cost):
+			match p.type_name:
+				&"Spell":
+					var spell = G.spells.datas[p.id]
+					if spell.name == "upgrade":
+						upgrade()
+		else:
+			G.add_message("Not enough money", true)
+		return
+	var max_tasks = get_attr(&"max_tasks")
+	if tasks.size() >= max_tasks:
+		for i in tasks.size():
+			var t2 = tasks[i]
+			var p2 = products[t2.id]
+			if p2.type_name == &"Item":
+				if G.warehouse_available_slot(p2.id) == -1:
+					remove_task(i)
+					break
+		if tasks.size() >= max_tasks:
+			return
 	var t = BuildingTask.new()
 	t.id = idx
 	task_rewind(t)
@@ -120,6 +167,7 @@ func step():
 							var item = Item.new()
 							item.setup(p.id)
 							G.warehouse_add_item(item, slot)
+							G.add_message("Item crafted: %s" % item.name)
 							task_rewind(t)
 						else:
 							t.advance()
@@ -127,7 +175,8 @@ func step():
 					if t.progress >= t.duration:
 						var tech = G.technologies.datas[p.id]
 						tech.acquire()
-						collect_products()
+						G.prerequisites_changed = true
+						G.add_message("Research completed: %s" % tech.name)
 						remove_task(i)
 					else:
 						t.advance()
@@ -141,10 +190,8 @@ func step():
 					else:
 						if t.progress >= t.duration:
 							if spell.name == "upgrade":
-								lv += 1
-								collect_products()
+								upgrade()
 								remove_task(i)
-								ui.update_title()
 							else:
 								if !spell.effects.is_empty():
 									for e in spell.effects:

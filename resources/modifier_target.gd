@@ -9,5 +9,6 @@ class_name ModifierTarget
 @export var type : Modifier.Type
 @export var base_value : int
 @export var value_per_lv : int
+@export var value_b : int
 @export var priority : int
 @export var category : int

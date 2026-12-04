@@ -43,24 +43,18 @@ func _ready() -> void:
 			text += talent.get_description(talent.lv + 1)
 			if !talent.costs.is_empty():
 				text += "\nCost: %d" % talent.next_lv_cost()
-		G.hover_ui.txt.text = text
+		G.hover_ui.set_text(text)
 	)
 	button.mouse_exited.connect(func():
-		G.hover_ui.txt.text = ""
+		G.hover_ui.set_text("")
 	)
 	button.pressed.connect(func():
-		if G.debug_ui.infinite_money:
-			grant()
-		else:
-			if !talent.is_max_lv():
-				if talent.is_prerequisites_met():
-					var cost = talent.next_lv_cost()
-					if G.money >= cost:
-						G.add_money(-cost)
-						grant()
-					else:
-						G.add_message("Money")
+		if !talent.is_max_lv():
+			if talent.is_prerequisites_met():
+				if G.cost_money(talent.next_lv_cost()):
+					grant()
 				else:
-					G.add_message("Condition")
+					G.add_message("Not enough money", true)
+			else:
+				G.add_message("Prerequisite not granted or not enough spent points", true)
 	)
-	

@@ -24,8 +24,8 @@ func _ready() -> void:
 		tilemap.set_cell(cc, 1, Vector2i(0, 0))
 	self.mouse_entered.connect(func():
 		var text = "Damage: %d" % pattern.get_attr(&"damage")
-		G.hover_ui.txt.text = text
+		G.hover_ui.set_text(text)
 	)
 	self.mouse_exited.connect(func():
-		G.hover_ui.txt.text = ""
+		G.hover_ui.set_text("")
 	)

@@ -1,4 +1,4 @@
-extends StatBlock
+extends Entity
 
 class_name Gem
 
@@ -6,13 +6,17 @@ const type_name : StringName = &"Gem"
 const name : String = ""
 const category : StringName = &""
 
+static var sid : int = 0
 static var dummy : Gem = Gem.new()
 
+var id : int
 var color : int
 var durability : int
 
 func _init() -> void:
-	init_attributes({&"max_durability":1,&"value":0})
+	id = sid
+	sid += 1
+	init_attributes({&"max_durability":1,&"value":0,&"damage_mult":100})
 
 func setup(_color : int, max_durability : int, value : int):
 	color = _color

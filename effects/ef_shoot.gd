@@ -12,9 +12,9 @@ func excute(caster):
 	pt.position = G.get_ui_pos(caster)
 	G.vfx.add_child(pt)
 	var tween = G.create_tween()
-	tween.tween_property(pt, "position", G.get_position([coord]), 0.5)
+	tween.tween_property(pt, "position", G.get_position([coord], true), 0.5)
 	tween.tween_callback(func():
-		G.take_damage(coord, damage, false)
+		G.inflict_damage(caster, coord, damage, false)
 	)
 	tween.tween_interval(1.0)
 	tween.tween_callback(pt.queue_free)

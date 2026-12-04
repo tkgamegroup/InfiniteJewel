@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bocp8b6atf1rc" path="res://images/yellow.png" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://b0nams77krnfv" path="res://images/flag_cave.png" id="5_074og"]
 [ext_resource type="Texture2D" uid="uid://1emgqiiu1kac" path="res://images/green.png" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://bn4jxalcpaqnf" path="res://images/sapphire.png" id="5_xuqvo"]
 [ext_resource type="Texture2D" uid="uid://c3tiadcajd1vi" path="res://images/blue.png" id="6_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cggxmchi6qnhh" path="res://images/amethyst.png" id="6_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://dwktawp1o8036" path="res://images/purple.png" id="7_efxa6"]
 [ext_resource type="Script" uid="uid://dsl712x2wqwyh" path="res://uis/hover.gd" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://c2rk7qvr4l6v" path="res://images/bomb.png" id="8_efxa6"]
@@ -20,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://7saw5dsmukvj" path="res://images/bomb_cave.png" id="12_cegan"]
 [ext_resource type="PackedScene" uid="uid://qipx32obyrgn" path="res://uis/building.tscn" id="12_w48qg"]
 [ext_resource type="Texture2D" uid="uid://7x1n7n5vo7cl" path="res://images/dragger.png" id="15_82xsv"]
+[ext_resource type="Texture2D" uid="uid://c0ql482y0rmjo" path="res://images/ruby.png" id="17_kq58d"]
+[ext_resource type="Texture2D" uid="uid://dhuaknrmare8l" path="res://images/heliodor.png" id="18_seu75"]
+[ext_resource type="Texture2D" uid="uid://bckvx02dvg2mj" path="res://images/emerald.png" id="19_htxhm"]
 [ext_resource type="Script" uid="uid://dgcu1uiyd6oxd" path="res://uis/debug.gd" id="20_getpj"]
 [ext_resource type="Script" uid="uid://biw3gxo5m33hp" path="res://uis/statistics.gd" id="21_d13ii"]
 [ext_resource type="Script" uid="uid://ctltj40cr4phx" path="res://uis/visual_effects.gd" id="22_ryguw"]
@@ -31,6 +36,26 @@ texture = ExtResource("2_272bh")
 texture = ExtResource("3_272bh")
 0:0/0 = 0
 0:0/0/modulate = Color(1, 1, 1, 0.9019608)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jq2sk"]
+texture = ExtResource("5_xuqvo")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4k2k6"]
+texture = ExtResource("6_qsp4k")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cegan"]
+texture = ExtResource("11_2cqfq")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yaehf"]
+texture = ExtResource("8_efxa6")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_getpj"]
+texture = ExtResource("12_cegan")
+0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_074og"]
 texture = ExtResource("10_vivmo")
@@ -64,16 +89,16 @@ texture = ExtResource("7_efxa6")
 texture = ExtResource("11_cegan")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cegan"]
-texture = ExtResource("11_2cqfq")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0rl1p"]
+texture = ExtResource("17_kq58d")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yaehf"]
-texture = ExtResource("8_efxa6")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ok6jj"]
+texture = ExtResource("18_seu75")
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_getpj"]
-texture = ExtResource("12_cegan")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_facbu"]
+texture = ExtResource("19_htxhm")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_0xm2m"]
@@ -85,12 +110,25 @@ sources/2 = SubResource("TileSetAtlasSource_ycdy4")
 sources/3 = SubResource("TileSetAtlasSource_w48qg")
 sources/4 = SubResource("TileSetAtlasSource_vivmo")
 sources/5 = SubResource("TileSetAtlasSource_2cqfq")
-sources/11 = SubResource("TileSetAtlasSource_82xsv")
-sources/10 = SubResource("TileSetAtlasSource_074og")
-sources/9 = SubResource("TileSetAtlasSource_getpj")
-sources/8 = SubResource("TileSetAtlasSource_yaehf")
-sources/7 = SubResource("TileSetAtlasSource_cegan")
 sources/6 = SubResource("TileSetAtlasSource_ryguw")
+sources/16 = SubResource("TileSetAtlasSource_82xsv")
+sources/15 = SubResource("TileSetAtlasSource_074og")
+sources/14 = SubResource("TileSetAtlasSource_getpj")
+sources/13 = SubResource("TileSetAtlasSource_yaehf")
+sources/12 = SubResource("TileSetAtlasSource_cegan")
+sources/7 = SubResource("TileSetAtlasSource_0rl1p")
+sources/8 = SubResource("TileSetAtlasSource_ok6jj")
+sources/9 = SubResource("TileSetAtlasSource_facbu")
+sources/10 = SubResource("TileSetAtlasSource_jq2sk")
+sources/11 = SubResource("TileSetAtlasSource_4k2k6")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riqys"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -99,7 +137,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0, 0, 0, 0)
 
 [node name="Main" type="Node2D" unique_id=1806078949]
 
@@ -152,7 +190,7 @@ script = ExtResource("2_ycdy4")
 tile_set = SubResource("TileSet_0xm2m")
 
 [node name="WatchDragger" type="TextureButton" parent="CanvasLayer/Control/HBoxContainer/Board/ScrollContainer/Content" unique_id=1327628301]
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(32, 16)
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
@@ -169,11 +207,48 @@ text = "Clear to unlock new area
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=1832389217]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Board" unique_id=324491200]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Hover" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer" unique_id=240499388 node_paths=PackedStringArray("txt", "timer")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+script = ExtResource("8_5vw27")
+txt = NodePath("MarginContainer/Text")
+timer = NodePath("Timer")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer/Hover" unique_id=1008558547]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Text" type="Label" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer/Hover/MarginContainer" unique_id=860818878]
+layout_mode = 2
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer/Hover" unique_id=1038241998]
+wait_time = 0.1
+
+[node name="ControlPanel" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=1832389217]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 
-[node name="TabContainer" type="TabContainer" parent="CanvasLayer/Control/HBoxContainer/Control" unique_id=35929609]
+[node name="TabContainer" type="TabContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel" unique_id=35929609]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -183,30 +258,30 @@ grow_vertical = 2
 current_tab = 0
 tabs_position = 1
 
-[node name="Game" type="ScrollContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer" unique_id=2023257850]
+[node name="Game" type="ScrollContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer" unique_id=2023257850]
 layout_mode = 2
 horizontal_scroll_mode = 0
 metadata/_tab_index = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game" unique_id=1590163407]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game" unique_id=1590163407]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=88928915]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=88928915]
 layout_mode = 2
 
-[node name="Money" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/HBoxContainer" unique_id=1868571629]
+[node name="Money" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/HBoxContainer" unique_id=1868571629]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 36
 text = "0"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/HBoxContainer" unique_id=1973368393]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/HBoxContainer" unique_id=1973368393]
 layout_mode = 2
 
-[node name="QuickStats" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=776847925]
+[node name="QuickStats" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=776847925]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -214,7 +289,7 @@ text = "IPS: 0.0
 DPS: 0.0
 00:00"
 
-[node name="Patterns" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=1068804816 node_paths=PackedStringArray("list", "shop_button", "shop", "shop_list", "shop_refresh_button")]
+[node name="Patterns" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=1068804816 node_paths=PackedStringArray("list", "shop_button", "shop", "shop_list", "shop_refresh_button")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_riqys")
@@ -226,40 +301,40 @@ shop = NodePath("VBoxContainer/MarginContainer/Shop")
 shop_list = NodePath("VBoxContainer/MarginContainer/Shop/HBoxContainer")
 shop_refresh_button = NodePath("VBoxContainer/MarginContainer/Shop/RefreshButton")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns" unique_id=350805255]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns" unique_id=350805255]
 layout_mode = 2
 
-[node name="List" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=279225395]
+[node name="List" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=279225395]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="ShopButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1952090656]
+[node name="ShopButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1952090656]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Shop>>"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1667259228]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1667259228]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Shop" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer" unique_id=542330204]
+[node name="Shop" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer" unique_id=542330204]
 visible = false
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=635449697]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=635449697]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 
-[node name="RefreshButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=566980404]
+[node name="RefreshButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=566980404]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Refresh"
 
-[node name="Warehouse" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=2136428860 node_paths=PackedStringArray("list")]
+[node name="Warehouse" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=2136428860 node_paths=PackedStringArray("list")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -268,84 +343,74 @@ title = "Warehouse"
 script = ExtResource("9_4c57u")
 list = NodePath("VBoxContainer/PanelContainer/GridContainer")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Warehouse" unique_id=1690119567]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Warehouse" unique_id=1690119567]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer" unique_id=605488020]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer" unique_id=605488020]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer/PanelContainer" unique_id=1710282559]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer/PanelContainer" unique_id=1710282559]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 columns = 8
 
-[node name="Workshop" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=1575978750 instance=ExtResource("12_w48qg")]
+[node name="Watchtower" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=610021675 instance=ExtResource("12_w48qg")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Workshop" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=1575978750 instance=ExtResource("12_w48qg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 title = "Factory"
 
-[node name="TailorShop" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=1396936368 instance=ExtResource("12_w48qg")]
+[node name="TailorShop" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=1396936368 instance=ExtResource("12_w48qg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 title = "TailorShop"
 
-[node name="Watchtower" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=610021675 instance=ExtResource("12_w48qg")]
+[node name="AlchemyWorkshop" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=1554413453 instance=ExtResource("12_w48qg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="TalentTree" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=1901142948 node_paths=PackedStringArray("container", "dependencies_layer", "timer")]
+[node name="TalentTree" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=1901142948 node_paths=PackedStringArray("container", "dependencies_layer", "timer")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
 title = "Talents"
 script = ExtResource("11_dg77c")
-container = NodePath("VBoxContainer/MarginContainer/PanelContainer/GridContainer")
-dependencies_layer = NodePath("VBoxContainer/MarginContainer/PanelContainer/Dependencies")
+container = NodePath("MarginContainer/PanelContainer/GridContainer")
+dependencies_layer = NodePath("MarginContainer/PanelContainer/Dependencies")
 timer = NodePath("Timer")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree" unique_id=1204611643]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/TalentTree" unique_id=29858917]
 layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree/VBoxContainer" unique_id=29858917]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
+theme_override_constants/margin_left = 52
+theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree/VBoxContainer/MarginContainer" unique_id=240023571]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/TalentTree/MarginContainer" unique_id=240023571]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
 
-[node name="Dependencies" type="Control" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree/VBoxContainer/MarginContainer/PanelContainer" unique_id=190614701]
+[node name="Dependencies" type="Control" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/TalentTree/MarginContainer/PanelContainer" unique_id=190614701]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree/VBoxContainer/MarginContainer/PanelContainer" unique_id=464074446]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/TalentTree/MarginContainer/PanelContainer" unique_id=464074446]
 layout_mode = 2
 theme_override_constants/h_separation = 48
 theme_override_constants/v_separation = 24
 
-[node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/TalentTree" unique_id=1648396179]
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/TalentTree" unique_id=1648396179]
 wait_time = 0.1
 autostart = true
 
-[node name="Hover" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer" unique_id=1425160865 node_paths=PackedStringArray("txt")]
-unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("8_5vw27")
-txt = NodePath("Text")
-
-[node name="HSeparator" type="HSeparator" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Hover" unique_id=849313021]
-layout_mode = 2
-
-[node name="Text" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Game/VBoxContainer/Hover" unique_id=860818878]
-layout_mode = 2
-
-[node name="Statistics" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer" unique_id=60123141 node_paths=PackedStringArray("income_txt", "damage_txt", "reset_button")]
+[node name="Statistics" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer" unique_id=60123141 node_paths=PackedStringArray("income_txt", "damage_txt", "reset_button")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -355,39 +420,42 @@ damage_txt = NodePath("HBoxContainer2/Label2")
 reset_button = NodePath("Button")
 metadata/_tab_index = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics" unique_id=401480826]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics" unique_id=401480826]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics/HBoxContainer" unique_id=1194783197]
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics/HBoxContainer" unique_id=1194783197]
 layout_mode = 2
 text = "Income per second: "
 
-[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics/HBoxContainer" unique_id=2017450511]
+[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics/HBoxContainer" unique_id=2017450511]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics" unique_id=498074384]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics" unique_id=498074384]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics/HBoxContainer2" unique_id=1553085439]
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics/HBoxContainer2" unique_id=1553085439]
 layout_mode = 2
 text = "Damage per second: "
 
-[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics/HBoxContainer2" unique_id=1430820586]
+[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics/HBoxContainer2" unique_id=1430820586]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/Statistics" unique_id=303901173]
+[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics" unique_id=303901173]
 layout_mode = 2
 
-[node name="System" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer" unique_id=269777062]
+[node name="System" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer" unique_id=269777062]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Debug" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System" unique_id=1994131737 node_paths=PackedStringArray("click_clear_check", "click_clear_range_spin", "click_spawn_check", "click_spawn_option", "key_change_color_check", "fast_produce_check", "infinite_money_check", "auto_watch_check", "auto_place_check", "manual_check", "matched_text")]
+[node name="Debug" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System" unique_id=1994131737 node_paths=PackedStringArray("coord_text", "matched_text", "metrics_text", "click_clear_check", "click_clear_range_spin", "click_spawn_check", "click_spawn_option", "key_change_color_check", "fast_produce_check", "infinite_money_check", "auto_watch_check", "auto_place_check", "manual_check", "timer")]
 unique_name_in_owner = true
 layout_mode = 2
 title = "Debug"
 script = ExtResource("20_getpj")
+coord_text = NodePath("VBoxContainer/Label")
+matched_text = NodePath("VBoxContainer/Label2")
+metrics_text = NodePath("VBoxContainer/Label3")
 click_clear_check = NodePath("VBoxContainer/HBoxContainer/CheckBox")
 click_clear_range_spin = NodePath("VBoxContainer/HBoxContainer/SpinBox")
 click_spawn_check = NodePath("VBoxContainer/HBoxContainer2/CheckBox")
@@ -398,29 +466,38 @@ infinite_money_check = NodePath("VBoxContainer/CheckBox2")
 auto_watch_check = NodePath("VBoxContainer/CheckBox5")
 auto_place_check = NodePath("VBoxContainer/CheckBox6")
 manual_check = NodePath("VBoxContainer/CheckBox4")
-matched_text = NodePath("VBoxContainer/Label")
+timer = NodePath("Timer")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug" unique_id=69413074]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug" unique_id=69413074]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=887293904]
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=182939816]
 layout_mode = 2
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer/HBoxContainer" unique_id=1758486257]
+[node name="Label2" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1615710737]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=2147402892]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=887293904]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer" unique_id=1758486257]
 layout_mode = 2
 text = "click to clear range"
 
-[node name="SpinBox" type="SpinBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer/HBoxContainer" unique_id=1613812855]
+[node name="SpinBox" type="SpinBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer" unique_id=1613812855]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=1764794696]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1764794696]
 layout_mode = 2
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer/HBoxContainer2" unique_id=2012831827]
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer2" unique_id=2012831827]
 layout_mode = 2
 text = "click to spawn"
 
-[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer/HBoxContainer2" unique_id=1962080397]
+[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer2" unique_id=1962080397]
 layout_mode = 2
 item_count = 2
 popup/item_0/text = "Bomb"
@@ -428,38 +505,54 @@ popup/item_0/id = 0
 popup/item_1/text = "Flag"
 popup/item_1/id = 1
 
-[node name="CheckBox3" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=426571688]
+[node name="CheckBox3" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=426571688]
 layout_mode = 2
 text = "press key to change color"
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=1626051364]
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1626051364]
 layout_mode = 2
 text = "fast produce"
 
-[node name="CheckBox2" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=898673040]
+[node name="CheckBox2" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=898673040]
 layout_mode = 2
 text = "infinite money"
 
-[node name="CheckBox5" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=534881649]
+[node name="CheckBox5" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=534881649]
 layout_mode = 2
 text = "auto watch"
 
-[node name="CheckBox6" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=1812864740]
+[node name="CheckBox6" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1812864740]
 layout_mode = 2
 text = "auto place"
 
-[node name="CheckBox4" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=1760739810]
+[node name="CheckBox4" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1760739810]
 layout_mode = 2
 text = "manual"
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System/Debug/VBoxContainer" unique_id=1615710737]
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer" unique_id=1021282204]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/Control/TabContainer/System" unique_id=1633711094]
+[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer3" unique_id=2045196674]
+layout_mode = 2
+text = "+100"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer3" unique_id=1841628121]
+layout_mode = 2
+text = "+1000"
+
+[node name="Button3" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug/VBoxContainer/HBoxContainer3" unique_id=657845693]
+layout_mode = 2
+text = "+10000"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System/Debug" unique_id=1607432238]
+wait_time = 0.1
+autostart = true
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System" unique_id=1633711094]
 layout_mode = 2
 text = "Save & Quit"
 
-[node name="Block" type="Control" parent="CanvasLayer/Control/HBoxContainer/Control" unique_id=273776095]
+[node name="Block" type="Control" parent="CanvasLayer/Control/HBoxContainer/ControlPanel" unique_id=273776095]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -469,7 +562,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/Control/Block" unique_id=1849410327]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/Block" unique_id=1849410327]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -478,18 +571,24 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/Control/Block/PanelContainer" unique_id=724768607]
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/Block/PanelContainer" unique_id=724768607]
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="Messages" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/Control" unique_id=556575808]
-unique_name_in_owner = true
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel" unique_id=1276364390]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_bottom = 36
+
+[node name="Messages" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/MarginContainer" unique_id=556575808]
+unique_name_in_owner = true
+layout_mode = 2
 mouse_filter = 2
 alignment = 2
 
@@ -511,10 +610,3 @@ autostart = true
 [node name="RefreshTimer" type="Timer" parent="." unique_id=101828893]
 wait_time = 0.1
 autostart = true
-
-[node name="BoardSizeTimer" type="Timer" parent="." unique_id=1955125779]
-wait_time = 5.0
-autostart = true
-
-[node name="HoverTimer" type="Timer" parent="." unique_id=1038241998]
-wait_time = 0.1

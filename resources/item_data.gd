@@ -7,6 +7,8 @@ class_name ItemData
 @export var image_id : int
 @export var description : String
 @export var max_stack : int = 1
+@export var duration : int = -1
+@export var color : int
 @export var power : int
 @export var range : int
 @export var spell_names : Array[String]

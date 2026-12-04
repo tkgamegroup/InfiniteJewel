@@ -3,11 +3,61 @@
 [ext_resource type="Script" uid="uid://p5pqbgmmm17u" path="res://resources/item_data.gd" id="1_feaku"]
 [ext_resource type="Script" uid="uid://dsal7s8mswwwi" path="res://resources/item_datas.gd" id="2_uo55a"]
 
+[sub_resource type="Resource" id="Resource_tqsnv"]
+script = ExtResource("1_feaku")
+name = "Ruby"
+image_id = 7
+description = "Increase the value of red gems by 1."
+max_stack = 999
+color = 1
+spell_names = Array[String](["item_Ruby"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
+[sub_resource type="Resource" id="Resource_utyqd"]
+script = ExtResource("1_feaku")
+name = "Heliodor"
+image_id = 8
+description = "Increase the value of yellow gems by 1."
+max_stack = 999
+color = 2
+spell_names = Array[String](["item_Heliodor"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
+[sub_resource type="Resource" id="Resource_hmgu2"]
+script = ExtResource("1_feaku")
+name = "Emerald"
+image_id = 9
+description = "Increase the value of green gems by 1."
+max_stack = 999
+color = 3
+spell_names = Array[String](["item_Emerald"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
+[sub_resource type="Resource" id="Resource_kw4x8"]
+script = ExtResource("1_feaku")
+name = "Sapphire"
+image_id = 10
+description = "Increase the value of blue gems by 1."
+max_stack = 999
+color = 4
+spell_names = Array[String](["item_Sapphire"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
+[sub_resource type="Resource" id="Resource_tcska"]
+script = ExtResource("1_feaku")
+name = "Amethyst"
+image_id = 11
+description = "Increase the value of purple gems by 1."
+max_stack = 999
+color = 5
+spell_names = Array[String](["item_Amethyst"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
 [sub_resource type="Resource" id="Resource_mnap0"]
 script = ExtResource("1_feaku")
 name = "Bomb"
 category = &"Bomb"
-image_id = 8
+image_id = 13
 description = "After 3 sec, explode and deals %power% damage within %range%-ring."
 max_stack = 3
 power = 40
@@ -15,20 +65,11 @@ range = 1
 spell_names = Array[String](["item_bomb"])
 metadata/_custom_type_script = "uid://p5pqbgmmm17u"
 
-[sub_resource type="Resource" id="Resource_imjxq"]
-script = ExtResource("1_feaku")
-name = "Flag"
-image_id = 10
-max_stack = 3
-range = 13
-spell_names = Array[String](["item_flag"])
-metadata/_custom_type_script = "uid://p5pqbgmmm17u"
-
 [sub_resource type="Resource" id="Resource_eupy7"]
 script = ExtResource("1_feaku")
 name = "C4"
 category = &"Bomb"
-image_id = 8
+image_id = 13
 description = "When caught in an explosion, explode and deals %power% damage within %range%-ring."
 max_stack = 3
 power = 100
@@ -36,7 +77,17 @@ range = 2
 spell_names = Array[String](["item_C4"])
 metadata/_custom_type_script = "uid://p5pqbgmmm17u"
 
+[sub_resource type="Resource" id="Resource_imjxq"]
+script = ExtResource("1_feaku")
+name = "Flag"
+image_id = 15
+max_stack = 3
+duration = 800
+range = 13
+spell_names = Array[String](["item_flag"])
+metadata/_custom_type_script = "uid://p5pqbgmmm17u"
+
 [resource]
 script = ExtResource("2_uo55a")
-datas = Array[ExtResource("1_feaku")]([SubResource("Resource_mnap0"), SubResource("Resource_imjxq"), SubResource("Resource_eupy7")])
+datas = Array[ExtResource("1_feaku")]([SubResource("Resource_tqsnv"), SubResource("Resource_utyqd"), SubResource("Resource_hmgu2"), SubResource("Resource_kw4x8"), SubResource("Resource_tcska"), SubResource("Resource_mnap0"), SubResource("Resource_eupy7"), SubResource("Resource_imjxq")])
 metadata/_custom_type_script = "uid://dsal7s8mswwwi"

@@ -12,10 +12,46 @@ metadata/_custom_type_script = "uid://x7vl3yith37d"
 [sub_resource type="Resource" id="Resource_t5e6d"]
 script = ExtResource("1_s68tw")
 name = "Ruby Detection Reagent"
+description = "A reagent that detects Ruby. It will seep from top to bottom. Ruby can be collected when eliminated, then it can increase the value of red gems."
 spell_name = "tech_ruby_detection_reagent"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
+[sub_resource type="Resource" id="Resource_jgdj7"]
+script = ExtResource("1_s68tw")
+name = "Heliodor Detection Reagent"
+description = "A reagent that detects Heliodor. It will seep from top to bottom. Heliodor can be collected when eliminated, then it can increase the value of yellow gems."
+spell_name = "tech_heliodor_detection_reagent"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
+[sub_resource type="Resource" id="Resource_rv26x"]
+script = ExtResource("1_s68tw")
+name = "Emerald Detection Reagent"
+description = "A reagent that detects Emerald. It will seep from top to bottom. Emerald can be collected when eliminated, then it can increase the value of green gems."
+spell_name = "tech_emerald_detection_reagent"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
+[sub_resource type="Resource" id="Resource_wvkib"]
+script = ExtResource("1_s68tw")
+name = "Sapphire Detection Reagent"
+description = "A reagent that detects Sapphire. It will seep from top to bottom. Sapphire can be collected when eliminated, then it can increase the value of blue gems."
+spell_name = "tech_sapphire_detection_reagent"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
+[sub_resource type="Resource" id="Resource_lrp5b"]
+script = ExtResource("1_s68tw")
+name = "Amethyst Detection Reagent"
+description = "A reagent that detects Amethyst. It will seep from top to bottom. Amethyst can be collected when eliminated, then it can increase the value of purple gems."
+spell_name = "tech_amethyst_detection_reagent"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
+[sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("1_s68tw")
+name = "Bronze Arrow"
+prerequisite_building = "Watchtower"
+spell_name = "tech_bronze_arrow"
 metadata/_custom_type_script = "uid://x7vl3yith37d"
 
 [resource]
 script = ExtResource("2_w0n60")
-datas = Array[ExtResource("1_s68tw")]([SubResource("Resource_s68tw"), SubResource("Resource_t5e6d")])
+datas = Array[ExtResource("1_s68tw")]([SubResource("Resource_s68tw"), SubResource("Resource_t5e6d"), SubResource("Resource_jgdj7"), SubResource("Resource_rv26x"), SubResource("Resource_wvkib"), SubResource("Resource_lrp5b"), SubResource("Resource_xuqvo")])
 metadata/_custom_type_script = "uid://66owklumrf8f"
