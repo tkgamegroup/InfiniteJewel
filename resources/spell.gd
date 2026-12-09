@@ -5,6 +5,8 @@ class_name Spell
 const type_name : StringName = &"Spell"
 
 @export var name : String
+@export var family : String
+@export var lv : int = 0
 @export var display_name : String
 @export var image_id : int
 @export var description : String
@@ -27,7 +29,11 @@ static func is_target_satisfy(target, type : StringName, name : String, category
 		if target.type_name != type:
 			return false
 	if !name.is_empty():
-		if target.name != name:
+		var ok = false
+		for n in name.split(";"):
+			if target.name == n:
+				ok = true
+		if !ok:
 			return false
 	if !category.is_empty():
 		if target.category != category:
@@ -75,27 +81,6 @@ static func get_targets(type_name : StringName, name : String = "", category : S
 					ret.append(d.dummy)
 	return ret
 
-static func is_sucessor(base_name : String, name : String):
-	var num_base = ""
-	var num = ""
-	for i in range(base_name.length() - 1, -1, -1):
-		if !base_name[i].is_valid_int():
-			num_base = base_name.substr(i + 1)
-			break
-	for i in range(name.length() - 1, -1, -1):
-		if !name[i].is_valid_int():
-			num = name.substr(i + 1)
-			break
-	if base_name.substr(0, base_name.length() - num_base.length()) != name.substr(0, name.length() - num.length()):
-		return false
-	if num.is_empty():
-		return false
-	if num_base.is_empty():
-		num_base = "1"
-	if num.to_int() > num_base.to_int():
-		return true
-	return false
-
 func apply_target(caster, t, lv : int, m : ModifierTarget):
 	if m.target_attribute == &"spells":
 		if m.type == Modifier.Type.Add:
@@ -137,7 +122,10 @@ func revert(caster, targets : Array):
 					revert_target(caster, t, m)
 
 func get_display_name():
-	return display_name
+	var ret = display_name
+	if !family.is_empty():
+		ret += " (Lv.%d)" % lv
+	return ret
 
 func get_description(lv : int) -> String:
 	return G.format_description(description, self, lv)

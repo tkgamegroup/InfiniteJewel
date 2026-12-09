@@ -10,6 +10,8 @@ enum Colors
 	Purple
 }
 
+const ColorRGBs = [Color(0, 0, 0), Color("f8312f"), Color("fcd53f"), Color("00d26a"), Color("0074ba"), Color("8d65c5")]
+
 const board_width : int = 64
 var board_upper : int = 0
 var board_lower : int = 1000
@@ -38,6 +40,7 @@ var selecting_item : int = -1
 
 var stats : Entity = Entity.new()
 
+var elapsed_ticks : int = 0
 var caves_upper : int = 0
 var watch_offset : int = 0
 var watch_start : Vector2i
@@ -76,7 +79,6 @@ var prerequisites_changed : bool = false
 @onready var messages_ui : Control = $/root/Main/%Messages
 @onready var step_timer : Timer = $/root/Main/StepTimer
 @onready var refresh_timer : Timer = $/root/Main/RefreshTimer
-@onready var hover_timer : Timer = $/root/Main/HoverTimer
 
 # the bigger ui goes first so that preload has no problem with the dependencies
 const spell_frames = preload("uid://dapneh85xjoae")
@@ -158,14 +160,8 @@ func offset_within(c : Vector2i, r : int) -> Array[Vector2i]:
 func is_valid_coord(c : Vector2i):
 	return c.x >= 0 && c.x < board_width && c.y >= board_upper && c.y < board_lower
 
-func get_board_page_range():
-	var pct = board_ui.get_page_pct()
-	var from_y = max(int(lerp(board_upper, board_lower, pct[0])) - 1, board_upper)
-	var to_y = min(int(lerp(board_upper, board_lower, pct[1])), board_lower - 1)
-	return [from_y, to_y]
-
 func get_board_page_random_coord():
-	var page_range = get_board_page_range()
+	var page_range = board_ui.get_page_range()
 	page_range[1] -= 10
 	var cands = []
 	for y in range(page_range[0], page_range[1]):
@@ -214,7 +210,11 @@ func format_description(desc : String, obj, lv : int = 0):
 						var m = obj.modifiers[idx]
 						ret += str(m.base_value + m.value_per_lv * lv)
 					else:
-						ret += str(obj.get_attr(name))
+						var sp = name.split("|")
+						if sp.size() <= 1:
+							ret += str(obj.get_attr(name))
+						else:
+							ret += sp[max(lv - 1, 0)]
 				placeholder = ""
 		else:
 			if placeholder.is_empty():
@@ -258,6 +258,10 @@ func add_pattern(p : Pattern):
 	patterns.append(p)
 	patterns_ui.on_add_pattern(p)
 
+func durability_from_y(y : int):
+	var n = (int(y / 8) + 1) * 8
+	return 3 + int(1.25 * ((n * n) / 32))
+
 func add_new_cell(c : Vector2i):
 	var cell = Cell.new()
 	cells[c] = cell
@@ -271,15 +275,14 @@ func add_new_cell(c : Vector2i):
 	var color = 0
 	if !is_cave:
 		color = Colors.Red + randi() % 5
-		var n = int(c.y / 20)
-		var durability = 15 + n * n
-		var value = 1 + int(c.y / 256)
+		var durability = durability_from_y(c.y)
+		var value = 1 + int(c.y / 1000)
 		var g = Gem.new()
 		g.setup(color, durability, value)
 		cell.gem = g
 	else:
 		caves[c] = 1
-	refresh_cell(c)
+	board_ui.refresh_cell(c)
 
 func get_building(n : String) -> Building:
 	for b in buildings:
@@ -292,18 +295,6 @@ func enable_warehouse():
 		return
 	warehouse_enable = true
 	warehouse_ui.show()
-
-func get_position(coords : Array, is_global : bool = false) -> Vector2:
-	var ret = Vector2(0, 0)
-	for c in coords:
-		ret += board_ui.tilemap.map_to_local(c)
-	if coords.size() > 1:
-		ret /= coords.size()
-	if is_global:
-		ret += board_ui.tilemap.global_position
-	else:
-		ret += board_ui.tilemap.position
-	return ret
 
 func get_ui_pos(obj):
 	match obj.type_name:
@@ -320,7 +311,7 @@ func unblock_controls():
 	block_txt.text = ""
 
 func add_damage_number(coord : Vector2i, value : int, is_crit : bool):
-	var pos = get_position([coord])
+	var pos = board_ui.get_pos([coord])
 	var y_range = board_ui.get_page_pct() * board_ui.content.size.y
 	if pos.y + 100.0 < y_range[0] || pos.y - 100.0 > y_range[1]:
 		return
@@ -335,7 +326,7 @@ func add_damage_number(coord : Vector2i, value : int, is_crit : bool):
 	tween.tween_callback(txt.queue_free)
 
 func add_combo_text(coords : Array):
-	var pos = get_position(coords)
+	var pos = board_ui.get_pos(coords)
 	var txt = Label.new()
 	txt.text = "Combo"
 	txt.reset_size()
@@ -363,6 +354,10 @@ func add_message(text : String, is_error : bool = false):
 func get_value_increase(col : int):
 	match col:
 		Colors.Red: return stats.get_attr(&"red_value_increase")
+		Colors.Yellow: return stats.get_attr(&"yellow_value_increase")
+		Colors.Green: return stats.get_attr(&"green_value_increase")
+		Colors.Blue: return stats.get_attr(&"blue_value_increase")
+		Colors.Purple: return stats.get_attr(&"purple_value_increase")
 	return 0
 
 func get_cell_color(c : Vector2i):
@@ -379,7 +374,7 @@ func inflict_damage(caster, c : Vector2i, value : int, is_crit : bool):
 	var cell = cells[c]
 	var g = cell.gem
 	var i = cell.item
-	if g || i:
+	if g:
 		var d = {&"damage":value,&"is_crit":is_crit,&"coord":c}
 		for s in caster.spells:
 			for e in s.orb_effects:
@@ -389,18 +384,15 @@ func inflict_damage(caster, c : Vector2i, value : int, is_crit : bool):
 		if is_crit:
 			value *= 2
 		value = int(value * g.get_attr(&"damage_mult") * 0.01)
-		if g:
-			g.durability -= value
-		else:
-			i.durability -= value
+		g.durability -= value
 		add_damage_number(c, value, is_crit)
-		if g:
-			if g.durability <= 0:
-				destroy_cell(c)
-		else:
-			if i.durability <= 0:
-				destroy_cell(c)
+		if g.durability <= 0:
+			destroy_cell(c)
 		statictics_ui.accumulated_damage += value
+	if i:
+		assert(!g)
+		if !caves.has(c):
+			destroy_cell(c)
 
 func add_hole(c : Vector2i):
 	var arr = holes[c.x]
@@ -420,24 +412,24 @@ func destroy_cell(c : Vector2i):
 	if dead_cells.has(c):
 		return
 	var cell = cells[c]
-	var g = cell.gem
-	var i = cell.item
 	if cell.is_empty():
 		return
-	var value = g.get_attr(&"value") if g else i.get_attr(&"value")
-	value += get_value_increase(g.color if g else i.color)
-	var sp = ColorRect.new()
-	sp.color = Color.GOLD
-	sp.size = Vector2(5, 5)
-	sp.position = board_ui.tilemap.to_global(board_ui.tilemap.map_to_local(c))
-	canvas.add_child(sp)
-	var tween = create_tween()
-	var target_rect = money_txt.get_global_rect()
-	tween.tween_property(sp, "position", target_rect.position + Vector2(0, target_rect.size.y * 0.5), 0.5)
-	tween.tween_callback(func():
-		add_money(value)
-	)
-	tween.tween_callback(sp.queue_free)
+	var g = cell.gem
+	if g:
+		var value = g.get_attr(&"value")
+		value += get_value_increase(g.color)
+		var sp = ColorRect.new()
+		sp.color = Color.GOLD
+		sp.size = Vector2(5, 5)
+		sp.position = board_ui.tilemap.to_global(board_ui.tilemap.map_to_local(c))
+		canvas.add_child(sp)
+		var tween = create_tween()
+		var target_rect = money_txt.get_global_rect()
+		tween.tween_property(sp, "position", target_rect.position + Vector2(0, target_rect.size.y * 0.5), 0.5)
+		tween.tween_callback(func():
+			add_money(value)
+		)
+		tween.tween_callback(sp.queue_free)
 	dead_cells[c] = 1
 
 func warehouse_find_item(res_id : int):
@@ -506,6 +498,43 @@ func place_item(warehouse_slot : int, c : Vector2i):
 func get_first_place():
 	for y in range(board_upper, board_lower):
 		for x in G.board_width:
+			var c = Vector2i(x, y)
+			if caves.has(c) && cells[c].is_empty():
+				return c
+	return Vector2i(-1, -1)
+	
+func get_board_page_random_place():
+	var page_range = board_ui.get_page_range()
+	page_range[1] -= 10
+	var cands = []
+	for y in range(page_range[0], page_range[1]):
+		for x in G.board_width:
+			var c = Vector2i(x, y)
+			if caves.has(c) && cells[c].is_empty():
+				cands.append(Vector2i(x, y))
+	return cands.pick_random()
+
+func max_y_until_durability(d : int):
+	for y in range(board_upper, board_lower):
+		if durability_from_y(y) >= d:
+			return y - 1
+	return 0
+
+func first_middle_place_from_top(min_y : int):
+	for y in range(min_y, board_lower):
+		var x = board_width / 2
+		for i in board_width:
+			x += i * (1 if i % 2 == 0 else -1)
+			var c = Vector2i(x, y)
+			if caves.has(c) && cells[c].is_empty():
+				return c
+	return Vector2i(-1, -1)
+
+func first_middle_place_from_bottom(max_y : int):
+	for y in range(max_y, board_upper, -1):
+		var x = board_width / 2
+		for i in board_width:
+			x += i * (1 if i % 2 == 0 else -1)
 			var c = Vector2i(x, y)
 			if caves.has(c) && cells[c].is_empty():
 				return c
@@ -592,39 +621,39 @@ func detect_gems(y : int, col : int):
 		var cell = cells[c]
 		var g = cell.gem
 		if g && !cell.item:
-			if g.id > board_width * 20:
-				if (hash(g.id) % 10000 < 2):
-					var i = Item.new()
-					i.setup_by_name(rare_gem_name(g.color))
-					i.set_durability_and_value(g.get_attr(&"max_durability"), g.get_attr(&"value"))
-					cell.gem = null
-					cell.item = i
+			if g.color == col && g.is_rare:
+				var i = Item.new()
+				i.setup_by_name(rare_gem_name(g.color))
+				cell.gem = null
+				cell.item = i
+				add_message("Rare gem detected!")
 
 var damage_ticks : int = 0
 var clear_caves_ticks : int = 0
 var board_change_ticks : int = 0
 var detect_ticks : int = 0
+var last_no_moves : bool = false
+var settled : bool = false
 
 func step():
 	var page = board_ui.get_page_pct()
 	var page_start = max(int(round(lerp(board_upper, board_lower, page[0]))), board_upper)
 	
 	if debug_ui.auto_watch:
-		watch_offset = -1
-		for i in 64:
+		var found = false
+		for i in range(watch_offset, 64):
 			for x in board_width:
 				var off = Vector2i(x, page_start + i)
 				for p in patterns:
 					var res = p.match_with(off)
 					if !res.is_empty():
 						watch_offset = i
+						found = true
 						break
-				if watch_offset != -1:
+				if found:
 					break
-			if watch_offset != -1:
+			if found:
 				break
-		if watch_offset == -1:
-			watch_offset = 0
 	
 	watch_start = Vector2i(0, watch_offset + page_start)
 	watch_end = Vector2i(G.board_width, watch_start.y + stats.get_attr(&"watch_size"))
@@ -649,8 +678,19 @@ func step():
 	
 	if debug_ui.auto_place:
 		while !warehouse_items.is_empty():
-			var c = get_first_place()
-			place_item(0, c)
+			var i = warehouse_items[0][0] as Item
+			if i.name == "Bomb":
+				var p = i.get_attr(&"power")
+				var c = first_middle_place_from_bottom(max_y_until_durability(p))
+				if c.x != -1:
+					place_item(0, c)
+			elif i.name == "Flag":
+				var c = first_middle_place_from_top(max(20, board_upper))
+				if c.x != -1:
+					place_item(0, c)
+			else:
+				var c = get_board_page_random_place()
+				place_item(0, c)
 	
 	for i in board_items:
 		i.step()
@@ -659,7 +699,6 @@ func step():
 		if !caves.has(c):
 			add_hole(c)
 		var cell = cells[c]
-		var g = cell.gem
 		var i = cell.item
 		cell.gem = null
 		cell.item = null
@@ -675,6 +714,7 @@ func step():
 	dead_cells.clear()
 	
 	var new_poses : Dictionary[Vector2i, Array] = {}
+	var no_moves = true
 	for x in board_width:
 		var arr = holes[x]
 		for i in arr.size():
@@ -689,6 +729,9 @@ func step():
 					for xx in range(-3, 4):
 						for yy in range(-3, 4):
 							new_poses.get_or_add(c + Vector2i(xx, yy), []).append(c)
+					no_moves = false
+	settled = no_moves && last_no_moves
+	last_no_moves = no_moves
 	
 	for off in new_poses.keys():
 		for p in patterns:
@@ -732,37 +775,22 @@ func step():
 	if prerequisites_changed:
 		prerequisites_changed = false
 		for b in buildings:
-			b.collect_products()
-			b.ui.update_product_list()
+			if b.is_enable:
+				b.collect_products()
+				b.ui.update_product_list()
+	
+	if settled:
+		if debug_ui.auto_exit_when_settled:
+			if debug_ui.auto_exit_time == -1 || elapsed_ticks >= debug_ui.auto_exit_time:
+				debug_ui.auto_exit_when_settled = false
+				var file = FileAccess.open("G:\\InfiniteJewel\\test\\samples\\%d.txt" % OS.get_process_id(), FileAccess.WRITE)
+				file.store_string("%d" % money)
+				file.close()
+				get_tree().quit()
+	
+	elapsed_ticks += 1
 	
 	statictics_ui.step()
-
-func refresh_cell(c : Vector2i):
-	var img_id = -1
-	var cell = cells[c]
-	if !cell.is_empty():
-		var g = cell.gem
-		var i = cell.item
-		if g:
-			img_id = g.color
-		else:
-			img_id = i.get_data().image_id
-			if caves.has(c):
-				img_id += 1
-	else:
-		if caves.has(c):
-			if caves_locked:
-				img_id = 6
-			else:
-				img_id = 12
-	board_ui.tilemap.set_cell(c, img_id, Vector2i(0, 0))
-
-func refresh_board():
-	var page_range = get_board_page_range()
-	for y in range(page_range[0], page_range[1]):
-		for x in board_width:
-			var c = Vector2i(x, y)
-			refresh_cell(c)
 
 func board_size_changed():
 	area_unlock_clear_region = [board_lower - area_unlock_clear_size, board_lower]
@@ -884,7 +912,7 @@ func _ready() -> void:
 	)
 	stats.attributes[&"heliodor_detection_enable"].callbacks.append(func(v : int):
 		if v == 1:
-			rare_detections[2][0] = 0
+			rare_detections[1][0] = 0
 	)
 	stats.attributes[&"emerald_detection_enable"].callbacks.append(func(v : int):
 		if v == 1:
@@ -914,8 +942,25 @@ func _ready() -> void:
 			add_new_cell(Vector2i(x, y))
 	board_size_changed()
 	
+	watchtower_ui.building = watchtower
+	watchtower.ui = watchtower_ui
+	watchtower.setup(building_datas.find("Watchtower"))
+	workshop_ui.building = workshop
+	workshop.ui = workshop_ui
+	workshop.setup(building_datas.find("Workshop"))
+	tailor_shop_ui.building = tailor_shop
+	tailor_shop.ui = tailor_shop_ui
+	tailor_shop.setup(building_datas.find("Tailor Shop"))
+	alchemy_workshop_ui.building = alchemy_workshop
+	alchemy_workshop.ui = alchemy_workshop_ui
+	alchemy_workshop.setup(building_datas.find("Alchemy Workshop"))
+	
 	for i in 5:
 		rare_detections.append([-1, 1])
+	
+	for t in talent_tree.tree:
+		if t.init_lv > 0:
+			t.add_points(t.init_lv)
 	
 	block_ui.gui_input.connect(func(event: InputEvent):
 		if selecting_item != -1:
@@ -976,21 +1021,8 @@ func _ready() -> void:
 						board_items.append(i)
 	)
 	
-	watchtower_ui.building = watchtower
-	watchtower.ui = watchtower_ui
-	watchtower.setup(building_datas.find("Watchtower"))
-	workshop_ui.building = workshop
-	workshop.ui = workshop_ui
-	workshop.setup(building_datas.find("Workshop"))
-	tailor_shop_ui.building = tailor_shop
-	tailor_shop.ui = tailor_shop_ui
-	tailor_shop.setup(building_datas.find("Tailor Shop"))
-	alchemy_workshop_ui.building = alchemy_workshop
-	alchemy_workshop.ui = alchemy_workshop_ui
-	alchemy_workshop.setup(building_datas.find("Alchemy Workshop"))
-	
 	step_timer.timeout.connect(step)
-	refresh_timer.timeout.connect(refresh_board)
+	refresh_timer.timeout.connect(board_ui.refresh_board)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -1005,7 +1037,6 @@ func _input(event: InputEvent) -> void:
 							var col = Colors.Red + event.keycode - KEY_1
 							if g.color != col:
 								g.color = col
-								refresh_cell(coord)
 		if debug_ui.manual:
 			if event.is_pressed():
 				if event.keycode == KEY_F1:

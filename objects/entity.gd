@@ -46,9 +46,10 @@ func learn(id : int):
 		if s.id == id:
 			return
 	var s = G.spells.datas[id]
-	for i in range(spells.size() - 1, -1, -1):
-		if Spell.is_sucessor(spells[i].name, s.name):
-			spells.remove_at(i)
+	if !s.family.is_empty():
+		for i in range(spells.size() - 1, -1, -1):
+			if spells[i].family == s.family && spells[i].lv < s.lv:
+				spells.remove_at(i)
 	spells.append(s)
 
 func unlearn(id : int):
@@ -61,7 +62,7 @@ func unlearn_family(id : int):
 	var s0 = G.spells.datas[id]
 	for i in range(spells.size() - 1, -1, -1):
 		var s = spells[i]
-		if s.id == id || Spell.is_sucessor(s0.name, s.name):
+		if s.id == id || (!s0.family.is_empty() && s0.family == s.family):
 			spells.remove_at(i)
 
 func find_buff(s : Spell):

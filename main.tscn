@@ -295,41 +295,49 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_riqys")
 title = "Patterns"
 script = ExtResource("8_kek77")
-list = NodePath("VBoxContainer/List")
+list = NodePath("VBoxContainer/MarginContainer/List")
 shop_button = NodePath("VBoxContainer/ShopButton")
-shop = NodePath("VBoxContainer/MarginContainer/Shop")
-shop_list = NodePath("VBoxContainer/MarginContainer/Shop/HBoxContainer")
-shop_refresh_button = NodePath("VBoxContainer/MarginContainer/Shop/RefreshButton")
+shop = NodePath("VBoxContainer/MarginContainer2/Shop")
+shop_list = NodePath("VBoxContainer/MarginContainer2/Shop/HBoxContainer")
+shop_refresh_button = NodePath("VBoxContainer/MarginContainer2/Shop/RefreshButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns" unique_id=350805255]
 layout_mode = 2
 
-[node name="List" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=279225395]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=2055569674]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="List" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer" unique_id=279225395]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="ShopButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1952090656]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Shop>>"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1667259228]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer" unique_id=1667259228]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Shop" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer" unique_id=542330204]
+[node name="Shop" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer2" unique_id=542330204]
 visible = false
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=635449697]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer2/Shop" unique_id=635449697]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 
-[node name="RefreshButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer/Shop" unique_id=566980404]
+[node name="RefreshButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Patterns/VBoxContainer/MarginContainer2/Shop" unique_id=566980404]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Refresh"
@@ -354,6 +362,15 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4c57u")
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 columns = 8
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer" unique_id=140845881]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Settings >>"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer/Warehouse/VBoxContainer" unique_id=1975584815]
+layout_mode = 2
 
 [node name="Watchtower" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Game/VBoxContainer" unique_id=610021675 instance=ExtResource("12_w48qg")]
 unique_name_in_owner = true

@@ -14,6 +14,8 @@ func setup(_obj):
 
 func set_pressed(cb : Callable):
 	is_button = true
+	for c in button.pressed.get_connections():
+		button.pressed.disconnect(c.callable)
 	button.pressed.connect(cb)
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 		if is_button:
 			self.self_modulate.a = 1.0
 		var text = obj.get_display_name() + "\n" + obj.get_description(-1)
+		text = text.trim_suffix("\n")
 		if !extra_tooltip_cb.is_null():
 			text += extra_tooltip_cb.call()
 		G.hover_ui.set_text(text)

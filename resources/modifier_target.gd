@@ -4,6 +4,7 @@ class_name ModifierTarget
 
 @export var target_type : StringName
 @export var target_name : String
+@export var target_family : String
 @export var target_category : String
 @export var target_attribute : StringName
 @export var type : Modifier.Type

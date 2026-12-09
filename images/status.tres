@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dcd5gpfegc7p2"]
+
+[ext_resource type="Texture2D" uid="uid://e073vanpw5rk" path="res://images/empty16.png" id="1_8ibvg"]
+[ext_resource type="Texture2D" uid="uid://nd10ck5qhrfe" path="res://images/crack.png" id="2_u8jhx"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8ibvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_u8jhx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

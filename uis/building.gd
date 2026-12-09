@@ -28,14 +28,19 @@ func update_product_list():
 				building.add_task(i)
 			)
 			ui.extra_tooltip_cb = func():
-				var text = "\nDuration: %s\n" % G.format_time(building.get_duration(p))
-				match p.type_name:
-					&"Item":
-						text += "Click to produce."
-					&"Tech": 
-						text += "Click to research."
-					&"Spell": 
-						text += "Click to cast."
+				var text = ""
+				if p.name == "upgrade":
+					text += "\nNew at Lv.%d: " % (building.lv + 1)
+					var d = building.get_data()
+					for pp in d.products:
+						if pp.building_lv == building.lv + 1:
+							var obj = G.get_res_data(pp.type_name, pp.id)
+							text += "\n  %s" % obj.get_display_name()
+				if p.cost != -1:
+					text += "\nCost: %d" % p.cost
+				var duration = building.get_duration(p)
+				if duration != -1:
+					text += "\nDuration: %s" % G.format_time(duration)
 				return text
 			slot.add_child(ui)
 

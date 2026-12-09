@@ -8,6 +8,7 @@ var name : String
 var res_id : int
 var is_enable : bool = false
 var products : Array[Product]
+var default_product : String
 var tasks : Array[BuildingTask]
 var lv : int = 0
 
@@ -28,6 +29,7 @@ func setup(id : int):
 	assert(d.upgrade_cost.is_empty() || d.upgrade_cost.size() == d.max_lv - 1)
 	assert(d.upgrade_duration.is_empty() || d.upgrade_duration.size() == d.max_lv - 1)
 	name = d.name
+	default_product = d.default_product
 	d.dummy.transfer_born_stats(self)
 
 func enable():
@@ -50,14 +52,39 @@ func upgrade():
 	ui.update_product_list()
 
 func add_product(p : Product):
+	if p.type_name == &"Item":
+		var d = G.item_datas.datas[p.id]
+		if !d.family.is_empty():
+			for i in products.size():
+				var pp = products[i]
+				if pp && pp.type_name == &"Item":
+					var dd = G.item_datas.datas[pp.id]
+					if dd.family == d.family && dd.lv < d.lv:
+						for j in G.warehouse_items.size():
+							var arr = G.warehouse_items[j]
+							var replaced = false
+							for k in arr.size():
+								if arr[k].name == dd.name:
+									var new_i = Item.new()
+									new_i.setup_by_name(d.name)
+									arr[k] = new_i
+									replaced = true
+							if replaced:
+								G.warehouse_ui.refresh(j)
+						p.index = pp.index
+						products[i] = null
+						break
 	if p.type_name == &"Spell":
-		for i in products.size():
-			var pp = products[i]
-			if pp && pp.type_name == &"Spell":
-				if Spell.is_sucessor(pp.name, p.name):
-					p.index = pp.index
-					products[i] = null
-					break
+		var s = G.spells.datas[p.id]
+		if !s.family.is_empty():
+			for i in products.size():
+				var pp = products[i]
+				if pp && pp.type_name == &"Spell":
+					var ss = G.spells.datas[pp.id]
+					if ss.family == s.family && ss.lv < s.lv:
+						p.index = pp.index
+						products[i] = null
+						break
 	if p.type_name == &"Tech":
 		var t = G.technologies.datas[p.id]
 		if !t.is_prerequisites_met() || t.acquired:
@@ -90,13 +117,26 @@ func collect_products():
 		p.building_lv = lv
 		if !d.upgrade_cost.is_empty():
 			p.cost = d.upgrade_cost[lv - 1]
+		else:
+			p.cost = -1
 		if !d.upgrade_duration.is_empty():
 			p.duration = d.upgrade_duration[lv - 1]
+		else:
+			p.duration = -1
 		p.id = 0
 		add_product(p)
+	
+	if !default_product.is_empty():
+		for i in products.size():
+			if products[i] && products[i].name == default_product:
+				add_task(i)
+				break
+		default_product = ""
 
 func get_duration(p : Product):
 	var ret = p.duration
+	if ret == -1:
+		return ret
 	match p.type_name:
 		&"Item":
 			var decrease = get_attr(&"production_time_decrease")

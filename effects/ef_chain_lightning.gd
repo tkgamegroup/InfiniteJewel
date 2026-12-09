@@ -18,8 +18,8 @@ func channel(caster, env : Dictionary):
 	if env.times < max_times:
 		if env.ticks >= env.times * interval:
 			if env.next_coord.x != -1:
-				var p0 = G.get_position([env.coord]) if env.coord.x != -1 else G.get_ui_pos(caster)
-				var p1 = G.get_position([env.next_coord])
+				var p0 = G.board_ui.get_pos([env.coord]) if env.coord.x != -1 else G.get_ui_pos(caster)
+				var p1 = G.board_ui.get_pos([env.next_coord])
 				var line = lightning_pb.instantiate()
 				line.add_point(p0)
 				line.add_point(p1)

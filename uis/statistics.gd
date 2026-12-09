@@ -9,7 +9,6 @@ class_name UiStatistics
 var accumulated_income : int = 0
 var accumulated_damage : int = 0
 var samples : Array
-var elapsed_ticks : int = 0
 var income_per_second : float
 var damage_per_second : float
 
@@ -19,8 +18,7 @@ func reset():
 	samples.clear()
 
 func step():
-	elapsed_ticks += 1
-	if elapsed_ticks % 10 == 0:
+	if G.elapsed_ticks % 10 == 0:
 		samples.append([accumulated_income, accumulated_damage])
 		accumulated_income = 0
 		accumulated_damage = 0
@@ -35,7 +33,7 @@ func step():
 		damage_per_second /= samples.size()
 		income_txt.text = "%0.1f" % income_per_second
 		damage_txt.text = "%0.1f" % damage_per_second
-		G.quick_stats.text = "IPS: %0.1f\nDPS: %0.1f\n%s" % [income_per_second, damage_per_second, G.format_time(elapsed_ticks)]
+		G.quick_stats.text = "IPS: %0.1f\nDPS: %0.1f\n%s" % [income_per_second, damage_per_second, G.format_time(G.elapsed_ticks)]
 
 func _ready() -> void:
 	reset_button.pressed.connect(func():

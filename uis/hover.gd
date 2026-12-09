@@ -33,12 +33,7 @@ func update_hover():
 			text += "\nDurability: %d/%d" % [g.durability, g.get_attr(&"max_durability")]
 			text += "\nValue: %s" % get_value_str(g.get_attr(&"value"), g.color)
 		if i:
-			text += "Item: %s" % i.name
-			if i.durability != -1:
-				text += "\nDurability: %d/%d" % [i.durability, i.get_attr(&"max_durability")]
-			var value = i.get_attr(&"value")
-			if value != -1:
-				text += "\nValue: %s" % get_value_str(value, i.color)
+			text += i.get_display_name()
 			text += "\n" + i.get_description(-1)
 		if !g && !i:
 			if G.caves.has(coord):

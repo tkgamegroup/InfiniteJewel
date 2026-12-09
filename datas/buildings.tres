@@ -57,22 +57,38 @@ name = "Watchtower"
 max_lv = 6
 upgrade_cost = Array[int]([300, 600, 1500, 3600, 8000])
 products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_pj4ec"), SubResource("Resource_on0h5"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe")])
+default_product = "shoot1"
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
 [sub_resource type="Resource" id="Resource_getpj"]
 script = ExtResource("3_ou7ff")
 type_name = &"Item"
 name = "Bomb"
-duration = 150
+duration = 130
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
 [sub_resource type="Resource" id="Resource_rk8ai"]
 script = ExtResource("3_ou7ff")
 type_name = &"Tech"
 name = "Explosive Refinement"
-index = 8
 building_lv = 2
 duration = 1200
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_lrp5b"]
+script = ExtResource("3_ou7ff")
+type_name = &"Tech"
+name = "Bronze Arrow"
+building_lv = 2
+duration = 100
+metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
+
+[sub_resource type="Resource" id="Resource_14las"]
+script = ExtResource("3_ou7ff")
+type_name = &"Item"
+name = "Bomb_2"
+building_lv = 3
+duration = 120
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
 [sub_resource type="Resource" id="Resource_cpyem"]
@@ -83,27 +99,21 @@ building_lv = 3
 duration = 150
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
-[sub_resource type="Resource" id="Resource_lrp5b"]
-script = ExtResource("3_ou7ff")
-type_name = &"Tech"
-name = "Bronze Arrow"
-duration = 100
-metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
-
 [sub_resource type="Resource" id="Resource_y6ced"]
 script = ExtResource("1_ou7ff")
 name = "Workshop"
 description = "Produce bombs, etc."
 max_lv = 3
 upgrade_duration = Array[int]([500, 700])
-products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_getpj"), SubResource("Resource_rk8ai"), SubResource("Resource_cpyem"), SubResource("Resource_lrp5b")])
+products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_getpj"), SubResource("Resource_rk8ai"), SubResource("Resource_lrp5b"), SubResource("Resource_14las"), SubResource("Resource_cpyem")])
+default_product = "Bomb"
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
 [sub_resource type="Resource" id="Resource_rqvk7"]
 script = ExtResource("3_ou7ff")
 type_name = &"Item"
 name = "Flag"
-duration = 300
+duration = 180
 metadata/_custom_type_script = "uid://bjwgs0q2i0vgo"
 
 [sub_resource type="Resource" id="Resource_6pipo"]
@@ -111,6 +121,7 @@ script = ExtResource("1_ou7ff")
 name = "Tailor Shop"
 description = "Produce flags, etc."
 products = Array[ExtResource("3_ou7ff")]([SubResource("Resource_rqvk7")])
+default_product = "Flag"
 metadata/_custom_type_script = "uid://bwtqcmltyt5yj"
 
 [sub_resource type="Resource" id="Resource_f5cb6"]

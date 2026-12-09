@@ -9,6 +9,7 @@ const type_name : StringName = &"Talent"
 @export var name : String
 @export var description : String
 @export var max_lv : int = 1
+@export var init_lv : int = 0
 @export var costs : Array[int]
 @export var prerequisite : String
 @export var spell_name : String
@@ -21,7 +22,8 @@ var ui : UiTalent = null
 func add_points(v : int):
 	v = min(v, max_lv - lv)
 	if v > 0:
-		spell.revert(self, [])
+		if lv > 0:
+			spell.revert(self, [])
 		lv += v
 		spell.apply(self, [], lv)
 		G.talent_tree.update_spent_points()
@@ -51,5 +53,5 @@ func get_display_name():
 func get_description(lv : int) -> String:
 	if lv == -1:
 		lv = self.lv
-	var ret = description + "\n" + G.format_description(spell.description, spell, lv)
+	var ret = G.format_description(description, self, lv) + "\n" + G.format_description(spell.description, spell, lv)
 	return ret.trim_prefix("\n").trim_suffix("\n")

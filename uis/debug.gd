@@ -10,8 +10,11 @@ var key_change_color_enable : bool = false
 var fast_produce : bool = true
 var infinite_money : bool = true
 var auto_watch : bool = false
+var last_watch : int = 0
 var auto_place : bool = false
 var manual : bool = false
+var auto_exit_time : int = 600
+var auto_exit_when_settled : bool = false
 
 @export var coord_text : Label
 @export var matched_text : Label

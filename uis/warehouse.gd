@@ -4,14 +4,17 @@ class_name UiWarehouse
 
 @export var list : Control
 
-func insert(idx : int):
+func connect_ui(ui : Control, idx : int):
 	var arr = G.warehouse_items[idx]
 	var res_id = arr[0].res_id
-	var ui = G.icon_pb.instantiate()
 	ui.setup(arr[0])
 	ui.set_pressed(func():
 		G.select_item(res_id)
 	)
+
+func insert(idx : int):
+	var ui = G.icon_pb.instantiate()
+	connect_ui(ui, idx)
 	ui.number.show()
 	list.add_child(ui)
 	list.move_child(ui, idx)
@@ -27,6 +30,10 @@ func flash(idx : int):
 	ui.number.scale = Vector2(1.2, 1.2)
 	var tween = G.create_tween()
 	tween.tween_property(ui.number, "scale", Vector2(1.0, 1.0), 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
+
+func refresh(idx : int):
+	var ui = list.get_child(idx)
+	connect_ui(ui, idx)
 
 func _ready() -> void:
 	pass

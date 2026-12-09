@@ -37,10 +37,10 @@ func draw_detections():
 			var p1 = tilemap.map_to_local(Vector2i(0, d[0]))
 			p0.y = -tilemap.position.y
 			p1.x = p0.x
-			p0.x -= 2.0
-			p1.x += 2.0
+			p0.x -= 4.0
+			p1.x += 4.0
 			var rect = Rect2(p0, p1 - p0)
-			draw_rect(rect, Color(0.4, 0.0, 0.0, 0.4))
+			draw_rect(rect, Color(G.ColorRGBs[i + 1], 0.4))
 
 func _draw():
 	draw_watch()

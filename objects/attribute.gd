@@ -16,7 +16,7 @@ func add_modifier(source, type : int, value, priority : int, category : int = 0)
 	m.priority = priority
 	m.category = category
 	modifiers.insert(modifiers.bsearch_custom(m, func(a : Modifier, b : Modifier):
-		return a.priority > b.priority
+		return a.priority < b.priority
 	, false), m)
 	dirty = true
 
@@ -41,7 +41,7 @@ func update():
 			Modifier.Type.Flat:
 				value += m.value
 			Modifier.Type.Pct:
-				value *= 1.0 + m.value * 0.01
+				value = int(round(value * (1.0 + m.value * 0.01)))
 
 func get_value():
 	if dirty:

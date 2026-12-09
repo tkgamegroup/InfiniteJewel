@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dp36sfwhfdkhv"]
+
+[ext_resource type="SpriteFrames" uid="uid://dcd5gpfegc7p2" path="res://images/status.tres" id="1_bfauy"]
+
+[node name="Status" type="AnimatedSprite2D" unique_id=112639377]
+sprite_frames = ExtResource("1_bfauy")

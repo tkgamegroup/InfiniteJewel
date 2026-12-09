@@ -9,6 +9,13 @@ name = "Explosive Refinement"
 spell_name = "tech_explosive_refinement"
 metadata/_custom_type_script = "uid://x7vl3yith37d"
 
+[sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("1_s68tw")
+name = "Bronze Arrow"
+prerequisite_building = "Watchtower"
+spell_name = "tech_bronze_arrow"
+metadata/_custom_type_script = "uid://x7vl3yith37d"
+
 [sub_resource type="Resource" id="Resource_t5e6d"]
 script = ExtResource("1_s68tw")
 name = "Ruby Detection Reagent"
@@ -44,14 +51,7 @@ description = "A reagent that detects Amethyst. It will seep from top to bottom.
 spell_name = "tech_amethyst_detection_reagent"
 metadata/_custom_type_script = "uid://x7vl3yith37d"
 
-[sub_resource type="Resource" id="Resource_xuqvo"]
-script = ExtResource("1_s68tw")
-name = "Bronze Arrow"
-prerequisite_building = "Watchtower"
-spell_name = "tech_bronze_arrow"
-metadata/_custom_type_script = "uid://x7vl3yith37d"
-
 [resource]
 script = ExtResource("2_w0n60")
-datas = Array[ExtResource("1_s68tw")]([SubResource("Resource_s68tw"), SubResource("Resource_t5e6d"), SubResource("Resource_jgdj7"), SubResource("Resource_rv26x"), SubResource("Resource_wvkib"), SubResource("Resource_lrp5b"), SubResource("Resource_xuqvo")])
+datas = Array[ExtResource("1_s68tw")]([SubResource("Resource_s68tw"), SubResource("Resource_xuqvo"), SubResource("Resource_t5e6d"), SubResource("Resource_jgdj7"), SubResource("Resource_rv26x"), SubResource("Resource_wvkib"), SubResource("Resource_lrp5b")])
 metadata/_custom_type_script = "uid://66owklumrf8f"

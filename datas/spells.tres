@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://cvlrgl88kcv0c" path="res://resources/spells.gd" id="3_q6ku2"]
 [ext_resource type="Script" uid="uid://qmrd310w5tt6" path="res://effects/ef_explode.gd" id="4_m8q5l"]
 [ext_resource type="Script" uid="uid://brhrhaxbgm1ps" path="res://effects/ef_orb_bonus_damage.gd" id="4_v0mup"]
+[ext_resource type="Script" uid="uid://bnyjryjowtsif" path="res://effects/ef_preserve.gd" id="5_l7wcb"]
 [ext_resource type="Script" uid="uid://bkqvwy621gp6k" path="res://effects/ef_destroy_self.gd" id="5_mxwlr"]
 [ext_resource type="Script" uid="uid://d1la06qubgflt" path="res://effects/ef_shoot.gd" id="6_iqo7s"]
+[ext_resource type="Script" uid="uid://ceqjt17m1w0q0" path="res://effects/ef_apply_mods.gd" id="6_lvyl1"]
 [ext_resource type="Script" uid="uid://c83ibtub8imri" path="res://effects/ef_chain_lightning.gd" id="6_mxwlr"]
 [ext_resource type="Script" uid="uid://bopgq75y6ui5r" path="res://effects/ef_orb_crit_fragile.gd" id="9_mlt36"]
 
@@ -24,6 +26,7 @@ target_type = &"Gem"
 target_attribute = &"damage_mult"
 type = 1
 base_value = 100
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_ki36m"]
@@ -38,7 +41,7 @@ script = ExtResource("2_q6ku2")
 target_type = &"AllPatterns"
 target_attribute = &"damage"
 value_per_lv = 1
-priority = 900
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_cwuoo"]
@@ -54,6 +57,7 @@ script = ExtResource("2_q6ku2")
 target_type = &"Game"
 target_attribute = &"watch_size"
 value_per_lv = 1
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_tpiwq"]
@@ -62,21 +66,6 @@ name = "talent_vision"
 image_id = 1
 description = "Increase your watch size by %m:0%."
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_tq3ua")])
-metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
-
-[sub_resource type="Resource" id="Resource_ssnqc"]
-script = ExtResource("2_q6ku2")
-target_type = &"Game"
-target_attribute = &"watchtower_enable"
-type = 2
-value_per_lv = 1
-metadata/_custom_type_script = "uid://cxoxr2w7axopj"
-
-[sub_resource type="Resource" id="Resource_eywyh"]
-script = ExtResource("1_xoirc")
-name = "talent_watchtower"
-image_id = 1
-modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_ssnqc")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_qvgdr"]
@@ -126,6 +115,21 @@ image_id = 1
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_3qjip")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
+[sub_resource type="Resource" id="Resource_ssnqc"]
+script = ExtResource("2_q6ku2")
+target_type = &"Game"
+target_attribute = &"watchtower_enable"
+type = 2
+value_per_lv = 1
+metadata/_custom_type_script = "uid://cxoxr2w7axopj"
+
+[sub_resource type="Resource" id="Resource_eywyh"]
+script = ExtResource("1_xoirc")
+name = "talent_watchtower"
+image_id = 1
+modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_ssnqc")])
+metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
 [sub_resource type="Resource" id="Resource_qsp4k"]
 script = ExtResource("2_q6ku2")
 target_type = &"AllPatterns"
@@ -133,6 +137,7 @@ target_attribute = &"spells"
 type = 3
 base_value = 39
 value_per_lv = 1
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_58b14"]
@@ -161,15 +166,18 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 [sub_resource type="Resource" id="Resource_lvyl1"]
 script = ExtResource("2_q6ku2")
 target_type = &"AllItems"
+target_name = "Bomb;C4"
 target_attribute = &"power"
+type = 1
 value_per_lv = 5
+priority = 101
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_mxwlr"]
 script = ExtResource("1_xoirc")
 name = "talent_advanced_crafting"
 image_id = 1
-description = "Increases the power of items produced by the Workshop by %m:0%."
+description = "Increases the power of items produced by the Workshop by %m:0%%%."
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_lvyl1")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -192,15 +200,18 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 [sub_resource type="Resource" id="Resource_odqtw"]
 script = ExtResource("2_q6ku2")
 target_type = &"AllItems"
-target_attribute = &"range"
-value_per_lv = 1
+target_name = "Flag"
+target_attribute = &"duration"
+type = 1
+value_per_lv = 5
+priority = 101
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_l7wcb"]
 script = ExtResource("1_xoirc")
-name = "talent_vibrant_dyes"
+name = "talent_color_fixing"
 image_id = 1
-description = "Increases the range of items produced by the Tailor Shop by %m:0%."
+description = "Increases the duration of items produced by the Tailor Shop by %m:0%%%."
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_odqtw")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -209,6 +220,7 @@ script = ExtResource("2_q6ku2")
 target_type = &"AllBuildings"
 target_attribute = &"production_time_decrease"
 value_per_lv = 4
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_27vps"]
@@ -223,6 +235,7 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 script = ExtResource("2_q6ku2")
 target_type = &"AllByildings"
 value_per_lv = 4
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_vdybx"]
@@ -237,6 +250,7 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 script = ExtResource("2_q6ku2")
 target_type = &"AllBuildings"
 value_per_lv = 5
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_0jdfu"]
@@ -269,6 +283,7 @@ target_type = &"AllItems"
 target_category = "Bomb"
 target_attribute = &"range"
 base_value = 1
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_iaxu1"]
@@ -277,13 +292,14 @@ target_type = &"AllItems"
 target_category = "Bomb"
 target_attribute = &"power"
 base_value = 20
+priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_getpj"]
 script = ExtResource("1_xoirc")
 name = "tech_explosive_refinement"
 image_id = 2
-description = "Increase Bombs's range by %m:0% and power by %m:1%."
+description = "Increase Bombs' range by %m:0% and power by %m:1%."
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_377ro"), SubResource("Resource_iaxu1")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -385,17 +401,31 @@ orb_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_iqo7s")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("5_l7wcb")
+metadata/_custom_type_script = "uid://bnyjryjowtsif"
+
+[sub_resource type="Resource" id="Resource_lrp5b"]
 script = ExtResource("2_q6ku2")
 target_type = &"Game"
 target_attribute = &"red_value_increase"
 base_value = 1
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
+[sub_resource type="Resource" id="Resource_7nd8c"]
+script = ExtResource("6_lvyl1")
+metadata/_custom_type_script = "uid://ceqjt17m1w0q0"
+
 [sub_resource type="Resource" id="Resource_ci6mo"]
 script = ExtResource("1_xoirc")
 name = "item_Ruby"
-modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_xuqvo")])
+modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_lrp5b")])
+eliminated_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_xuqvo")])
+storage_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_7nd8c")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
+[sub_resource type="Resource" id="Resource_kq58d"]
+script = ExtResource("5_l7wcb")
+metadata/_custom_type_script = "uid://bnyjryjowtsif"
 
 [sub_resource type="Resource" id="Resource_56x7f"]
 script = ExtResource("2_q6ku2")
@@ -404,11 +434,21 @@ target_attribute = &"yellow_value_increase"
 base_value = 1
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
+[sub_resource type="Resource" id="Resource_seu75"]
+script = ExtResource("6_lvyl1")
+metadata/_custom_type_script = "uid://ceqjt17m1w0q0"
+
 [sub_resource type="Resource" id="Resource_ww40b"]
 script = ExtResource("1_xoirc")
 name = "item_Heliodor"
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_56x7f")])
+eliminated_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_kq58d")])
+storage_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_seu75")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
+[sub_resource type="Resource" id="Resource_htxhm"]
+script = ExtResource("5_l7wcb")
+metadata/_custom_type_script = "uid://bnyjryjowtsif"
 
 [sub_resource type="Resource" id="Resource_jc5fr"]
 script = ExtResource("2_q6ku2")
@@ -417,11 +457,21 @@ target_attribute = &"green_value_increase"
 base_value = 1
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
+[sub_resource type="Resource" id="Resource_jq2sk"]
+script = ExtResource("6_lvyl1")
+metadata/_custom_type_script = "uid://ceqjt17m1w0q0"
+
 [sub_resource type="Resource" id="Resource_5y4u4"]
 script = ExtResource("1_xoirc")
 name = "item_Emerald"
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_jc5fr")])
+eliminated_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_htxhm")])
+storage_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_jq2sk")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
+[sub_resource type="Resource" id="Resource_4k2k6"]
+script = ExtResource("5_l7wcb")
+metadata/_custom_type_script = "uid://bnyjryjowtsif"
 
 [sub_resource type="Resource" id="Resource_bkce3"]
 script = ExtResource("2_q6ku2")
@@ -430,11 +480,21 @@ target_attribute = &"blue_value_increase"
 base_value = 1
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
-[sub_resource type="Resource" id="Resource_kq58d"]
+[sub_resource type="Resource" id="Resource_0rl1p"]
+script = ExtResource("6_lvyl1")
+metadata/_custom_type_script = "uid://ceqjt17m1w0q0"
+
+[sub_resource type="Resource" id="Resource_5127s"]
 script = ExtResource("1_xoirc")
 name = "item_Sapphire"
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_bkce3")])
+eliminated_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_4k2k6")])
+storage_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_0rl1p")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
+[sub_resource type="Resource" id="Resource_facbu"]
+script = ExtResource("5_l7wcb")
+metadata/_custom_type_script = "uid://bnyjryjowtsif"
 
 [sub_resource type="Resource" id="Resource_bicog"]
 script = ExtResource("2_q6ku2")
@@ -443,10 +503,16 @@ target_attribute = &"purple_value_increase"
 base_value = 1
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
-[sub_resource type="Resource" id="Resource_seu75"]
+[sub_resource type="Resource" id="Resource_ok6jj"]
+script = ExtResource("6_lvyl1")
+metadata/_custom_type_script = "uid://ceqjt17m1w0q0"
+
+[sub_resource type="Resource" id="Resource_uem72"]
 script = ExtResource("1_xoirc")
 name = "item_Amethyst"
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_bicog")])
+eliminated_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_facbu")])
+storage_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_ok6jj")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_xwgrp"]
@@ -457,12 +523,21 @@ metadata/_custom_type_script = "uid://bkqvwy621gp6k"
 script = ExtResource("4_m8q5l")
 metadata/_custom_type_script = "uid://qmrd310w5tt6"
 
+[sub_resource type="Resource" id="Resource_i1mcc"]
+script = ExtResource("5_mxwlr")
+metadata/_custom_type_script = "uid://bkqvwy621gp6k"
+
+[sub_resource type="Resource" id="Resource_mnh2y"]
+script = ExtResource("4_m8q5l")
+metadata/_custom_type_script = "uid://qmrd310w5tt6"
+
 [sub_resource type="Resource" id="Resource_s68tw"]
 script = ExtResource("1_xoirc")
 name = "item_bomb"
 auto_cast = true
 channel_duration = 30
 channel_finished_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_xwgrp"), SubResource("Resource_kuuey")])
+exploded_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_i1mcc"), SubResource("Resource_mnh2y")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_d13ii"]
@@ -483,7 +558,7 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 script = ExtResource("2_q6ku2")
 target_type = &"Gem"
 target_attribute = &"value"
-base_value = 3
+base_value = 8
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_b8lbi"]
@@ -495,85 +570,97 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_fmo5w"]
 script = ExtResource("6_iqo7s")
-damage = 16
+damage = 60
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_a3ft1"]
 script = ExtResource("1_xoirc")
 name = "shoot1"
+family = "shoot"
+lv = 1
 display_name = "Shoot"
 image_id = 1
-description = "Deals 16 damage to a random cell."
+description = "Deals 60 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_fmo5w")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_akvve"]
 script = ExtResource("6_iqo7s")
-damage = 19
+damage = 80
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_enw0j"]
 script = ExtResource("1_xoirc")
 name = "shoot2"
+family = "shoot"
+lv = 2
 display_name = "Shoot"
 image_id = 1
-description = "Deals 19 damage to a random cell."
+description = "Deals 80 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_akvve")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_f5cb6"]
 script = ExtResource("6_iqo7s")
-damage = 28
+damage = 105
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_eupy7"]
 script = ExtResource("1_xoirc")
 name = "shoot3"
+family = "shoot"
+lv = 3
 display_name = "Shoot"
 image_id = 1
-description = "Deals 28 damage to a random cell."
+description = "Deals 105 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_f5cb6")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_cpyem"]
 script = ExtResource("6_iqo7s")
-damage = 54
+damage = 135
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_bsuei"]
 script = ExtResource("1_xoirc")
 name = "shoot4"
+family = "shoot"
+lv = 4
 display_name = "Shoot"
 image_id = 1
-description = "Deals 54 damage to a random cell."
+description = "Deals 135 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_cpyem")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_rqvk7"]
 script = ExtResource("6_iqo7s")
-damage = 80
+damage = 165
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_ou7ff"]
 script = ExtResource("1_xoirc")
 name = "shoot5"
+family = "shoot"
+lv = 5
 display_name = "Shoot"
 image_id = 1
-description = "Deals 80 damage to a random cell."
+description = "Deals 165 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_rqvk7")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_kugiv"]
 script = ExtResource("6_iqo7s")
-damage = 125
+damage = 200
 metadata/_custom_type_script = "uid://d1la06qubgflt"
 
 [sub_resource type="Resource" id="Resource_7s7pe"]
 script = ExtResource("1_xoirc")
 name = "shoot6"
+family = "shoot"
+lv = 6
 display_name = "Shoot"
 image_id = 1
-description = "Deals 125 damage to a random cell."
+description = "Deals 200 damage to a random cell."
 effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_kugiv")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -599,6 +686,8 @@ metadata/_custom_type_script = "uid://bopgq75y6ui5r"
 [sub_resource type="Resource" id="Resource_gfqa4"]
 script = ExtResource("1_xoirc")
 name = "orb_crit_fragile1"
+family = "orb_crit_fragile"
+lv = 1
 orb_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_o05qn")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -610,10 +699,37 @@ metadata/_custom_type_script = "uid://bopgq75y6ui5r"
 [sub_resource type="Resource" id="Resource_8fmgl"]
 script = ExtResource("1_xoirc")
 name = "orb_crit_fragile2"
+family = "orb_crit_fragile"
+lv = 2
 orb_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_xswli")])
+metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
+
+[sub_resource type="Resource" id="Resource_ne2ci"]
+script = ExtResource("5_mxwlr")
+metadata/_custom_type_script = "uid://bkqvwy621gp6k"
+
+[sub_resource type="Resource" id="Resource_fiq7x"]
+script = ExtResource("4_m8q5l")
+metadata/_custom_type_script = "uid://qmrd310w5tt6"
+
+[sub_resource type="Resource" id="Resource_jx6ch"]
+script = ExtResource("5_mxwlr")
+metadata/_custom_type_script = "uid://bkqvwy621gp6k"
+
+[sub_resource type="Resource" id="Resource_6t6ea"]
+script = ExtResource("4_m8q5l")
+metadata/_custom_type_script = "uid://qmrd310w5tt6"
+
+[sub_resource type="Resource" id="Resource_d8dxg"]
+script = ExtResource("1_xoirc")
+name = "item_bomb2"
+auto_cast = true
+channel_duration = 30
+channel_finished_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_ne2ci"), SubResource("Resource_fiq7x")])
+exploded_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_jx6ch"), SubResource("Resource_6t6ea")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [resource]
 script = ExtResource("3_q6ku2")
-datas = Array[ExtResource("1_xoirc")]([SubResource("Resource_ryguw"), SubResource("Resource_ki36m"), SubResource("Resource_cwuoo"), SubResource("Resource_tpiwq"), SubResource("Resource_eywyh"), SubResource("Resource_1vrd4"), SubResource("Resource_t5e6d"), SubResource("Resource_07hmj"), SubResource("Resource_58b14"), SubResource("Resource_0oy2a"), SubResource("Resource_mxwlr"), SubResource("Resource_qnd6r"), SubResource("Resource_l7wcb"), SubResource("Resource_27vps"), SubResource("Resource_vdybx"), SubResource("Resource_0jdfu"), SubResource("Resource_rv26x"), SubResource("Resource_getpj"), SubResource("Resource_eykdp"), SubResource("Resource_ocdmm"), SubResource("Resource_txrpm"), SubResource("Resource_0fig8"), SubResource("Resource_vcpqn"), SubResource("Resource_wvkib"), SubResource("Resource_ci6mo"), SubResource("Resource_ww40b"), SubResource("Resource_5y4u4"), SubResource("Resource_kq58d"), SubResource("Resource_seu75"), SubResource("Resource_s68tw"), SubResource("Resource_dl04k"), SubResource("Resource_b8lbi"), SubResource("Resource_a3ft1"), SubResource("Resource_enw0j"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe"), SubResource("Resource_on0h5"), SubResource("Resource_gfqa4"), SubResource("Resource_8fmgl")])
+datas = Array[ExtResource("1_xoirc")]([SubResource("Resource_ryguw"), SubResource("Resource_ki36m"), SubResource("Resource_cwuoo"), SubResource("Resource_tpiwq"), SubResource("Resource_1vrd4"), SubResource("Resource_t5e6d"), SubResource("Resource_07hmj"), SubResource("Resource_eywyh"), SubResource("Resource_58b14"), SubResource("Resource_0oy2a"), SubResource("Resource_mxwlr"), SubResource("Resource_qnd6r"), SubResource("Resource_l7wcb"), SubResource("Resource_27vps"), SubResource("Resource_vdybx"), SubResource("Resource_0jdfu"), SubResource("Resource_rv26x"), SubResource("Resource_getpj"), SubResource("Resource_eykdp"), SubResource("Resource_ocdmm"), SubResource("Resource_txrpm"), SubResource("Resource_0fig8"), SubResource("Resource_vcpqn"), SubResource("Resource_wvkib"), SubResource("Resource_ci6mo"), SubResource("Resource_ww40b"), SubResource("Resource_5y4u4"), SubResource("Resource_5127s"), SubResource("Resource_uem72"), SubResource("Resource_s68tw"), SubResource("Resource_dl04k"), SubResource("Resource_b8lbi"), SubResource("Resource_a3ft1"), SubResource("Resource_enw0j"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe"), SubResource("Resource_on0h5"), SubResource("Resource_gfqa4"), SubResource("Resource_8fmgl"), SubResource("Resource_d8dxg")])
 metadata/_custom_type_script = "uid://cvlrgl88kcv0c"
