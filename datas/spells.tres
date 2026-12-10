@@ -32,7 +32,6 @@ metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 [sub_resource type="Resource" id="Resource_ki36m"]
 script = ExtResource("1_xoirc")
 name = "Fragile"
-image_id = 1
 modifiers = Array[ExtResource("2_q6ku2")]([SubResource("Resource_1el0f")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
@@ -166,7 +165,7 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 [sub_resource type="Resource" id="Resource_lvyl1"]
 script = ExtResource("2_q6ku2")
 target_type = &"AllItems"
-target_name = "Bomb;C4"
+target_family = "Bomb;C4"
 target_attribute = &"power"
 type = 1
 value_per_lv = 5
@@ -233,7 +232,7 @@ metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
 [sub_resource type="Resource" id="Resource_uwgh5"]
 script = ExtResource("2_q6ku2")
-target_type = &"AllByildings"
+target_type = &"AllBuildings"
 value_per_lv = 4
 priority = 100
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
@@ -384,7 +383,8 @@ target_type = &"AllBuildings"
 target_name = "Watchtower"
 target_attribute = &"spells"
 type = 3
-base_value = 21
+base_value = 23
+priority = 200
 metadata/_custom_type_script = "uid://cxoxr2w7axopj"
 
 [sub_resource type="Resource" id="Resource_iqo7s"]
@@ -704,32 +704,7 @@ lv = 2
 orb_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_xswli")])
 metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
 
-[sub_resource type="Resource" id="Resource_ne2ci"]
-script = ExtResource("5_mxwlr")
-metadata/_custom_type_script = "uid://bkqvwy621gp6k"
-
-[sub_resource type="Resource" id="Resource_fiq7x"]
-script = ExtResource("4_m8q5l")
-metadata/_custom_type_script = "uid://qmrd310w5tt6"
-
-[sub_resource type="Resource" id="Resource_jx6ch"]
-script = ExtResource("5_mxwlr")
-metadata/_custom_type_script = "uid://bkqvwy621gp6k"
-
-[sub_resource type="Resource" id="Resource_6t6ea"]
-script = ExtResource("4_m8q5l")
-metadata/_custom_type_script = "uid://qmrd310w5tt6"
-
-[sub_resource type="Resource" id="Resource_d8dxg"]
-script = ExtResource("1_xoirc")
-name = "item_bomb2"
-auto_cast = true
-channel_duration = 30
-channel_finished_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_ne2ci"), SubResource("Resource_fiq7x")])
-exploded_trigger_effects = Array[ExtResource("2_kq38u")]([SubResource("Resource_jx6ch"), SubResource("Resource_6t6ea")])
-metadata/_custom_type_script = "uid://bm8qwwoeplv6j"
-
 [resource]
 script = ExtResource("3_q6ku2")
-datas = Array[ExtResource("1_xoirc")]([SubResource("Resource_ryguw"), SubResource("Resource_ki36m"), SubResource("Resource_cwuoo"), SubResource("Resource_tpiwq"), SubResource("Resource_1vrd4"), SubResource("Resource_t5e6d"), SubResource("Resource_07hmj"), SubResource("Resource_eywyh"), SubResource("Resource_58b14"), SubResource("Resource_0oy2a"), SubResource("Resource_mxwlr"), SubResource("Resource_qnd6r"), SubResource("Resource_l7wcb"), SubResource("Resource_27vps"), SubResource("Resource_vdybx"), SubResource("Resource_0jdfu"), SubResource("Resource_rv26x"), SubResource("Resource_getpj"), SubResource("Resource_eykdp"), SubResource("Resource_ocdmm"), SubResource("Resource_txrpm"), SubResource("Resource_0fig8"), SubResource("Resource_vcpqn"), SubResource("Resource_wvkib"), SubResource("Resource_ci6mo"), SubResource("Resource_ww40b"), SubResource("Resource_5y4u4"), SubResource("Resource_5127s"), SubResource("Resource_uem72"), SubResource("Resource_s68tw"), SubResource("Resource_dl04k"), SubResource("Resource_b8lbi"), SubResource("Resource_a3ft1"), SubResource("Resource_enw0j"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe"), SubResource("Resource_on0h5"), SubResource("Resource_gfqa4"), SubResource("Resource_8fmgl"), SubResource("Resource_d8dxg")])
+datas = Array[ExtResource("1_xoirc")]([SubResource("Resource_ryguw"), SubResource("Resource_ki36m"), SubResource("Resource_cwuoo"), SubResource("Resource_tpiwq"), SubResource("Resource_1vrd4"), SubResource("Resource_t5e6d"), SubResource("Resource_07hmj"), SubResource("Resource_eywyh"), SubResource("Resource_58b14"), SubResource("Resource_0oy2a"), SubResource("Resource_mxwlr"), SubResource("Resource_qnd6r"), SubResource("Resource_l7wcb"), SubResource("Resource_27vps"), SubResource("Resource_vdybx"), SubResource("Resource_0jdfu"), SubResource("Resource_rv26x"), SubResource("Resource_getpj"), SubResource("Resource_eykdp"), SubResource("Resource_ocdmm"), SubResource("Resource_txrpm"), SubResource("Resource_0fig8"), SubResource("Resource_vcpqn"), SubResource("Resource_wvkib"), SubResource("Resource_ci6mo"), SubResource("Resource_ww40b"), SubResource("Resource_5y4u4"), SubResource("Resource_5127s"), SubResource("Resource_uem72"), SubResource("Resource_s68tw"), SubResource("Resource_dl04k"), SubResource("Resource_b8lbi"), SubResource("Resource_a3ft1"), SubResource("Resource_enw0j"), SubResource("Resource_eupy7"), SubResource("Resource_bsuei"), SubResource("Resource_ou7ff"), SubResource("Resource_7s7pe"), SubResource("Resource_on0h5"), SubResource("Resource_gfqa4"), SubResource("Resource_8fmgl")])
 metadata/_custom_type_script = "uid://cvlrgl88kcv0c"

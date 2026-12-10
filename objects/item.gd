@@ -6,7 +6,6 @@ const type_name : StringName = &"Item"
 
 var res_id : int = -1
 var name : String
-var category : StringName
 var color : int
 
 var coord : Vector2i
@@ -21,6 +20,12 @@ func get_data() -> ItemData:
 		return null
 	return G.item_datas.datas[res_id]
 
+func get_family() -> String:
+	return get_data().family
+
+func get_category() -> String:
+	return get_data().category
+
 func is_aura():
 	for s in spells:
 		if s.is_aura:
@@ -32,7 +37,6 @@ func setup(id : int):
 	res_id = id
 	var d = get_data()
 	name = d.name
-	category = d.category
 	color = d.color
 	attributes[&"duration"].base_value = d.duration
 	attributes[&"power"].base_value = d.power

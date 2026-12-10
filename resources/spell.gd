@@ -24,7 +24,7 @@ const type_name : StringName = &"Spell"
 
 var id : int = -1
 
-static func is_target_satisfy(target, type : StringName, name : String, category : StringName):
+static func is_target_satisfy(target, type : StringName, name : String, family : String, category : StringName):
 	if !type.is_empty():
 		if target.type_name != type:
 			return false
@@ -35,12 +35,19 @@ static func is_target_satisfy(target, type : StringName, name : String, category
 				ok = true
 		if !ok:
 			return false
+	if !family.is_empty():
+		var ok = false
+		for n in family.split(";"):
+			if target.name == n || target.get_family() == n:
+				ok = true
+		if !ok:
+			return false
 	if !category.is_empty():
-		if target.category != category:
+		if target.get_category() != category:
 			return false
 	return true
 
-static func get_targets(type_name : StringName, name : String = "", category : StringName = &"") -> Array[Entity]:
+static func get_targets(type_name : StringName, name : String = "", family : String = "", category : StringName = &"") -> Array[Entity]:
 	var ret : Array[Entity] = []
 	match type_name:
 		&"Game":
@@ -50,36 +57,42 @@ static func get_targets(type_name : StringName, name : String = "", category : S
 				for x in G.board_width:
 					var g = G.cells[Vector2i(x, y)].gem
 					if g:
-						if is_target_satisfy(g, &"", name, category):
+						if is_target_satisfy(g, &"", name, family, category):
 							ret.append(g)
 			ret.append(Gem.dummy)
 		&"AllItems":
 			for i in G.board_items:
-				if is_target_satisfy(i, &"", name, category):
+				if is_target_satisfy(i, &"", name, family, category):
 					ret.append(i)
 			for g in G.warehouse_items:
 				for i in g:
-					if is_target_satisfy(i, &"", name, category):
+					if is_target_satisfy(i, &"", name, family, category):
 						ret.append(i)
 			for d in G.item_datas.datas:
-				if is_target_satisfy(d, &"", name, category):
+				if is_target_satisfy(d.dummy, &"", name, family, category):
 					ret.append(d.dummy)
 		&"AllPatterns":
 			for p in G.patterns:
-				if is_target_satisfy(p, &"", name, category):
+				if is_target_satisfy(p, &"", name, family, category):
 					ret.append(p)
 			for item in G.patterns_ui.on_sells:
-				if is_target_satisfy(item[1], &"", name, category):
+				if is_target_satisfy(item[1], &"", name, family, category):
 					ret.append(item[1])
 			ret.append(Pattern.dummy)
 		&"AllBuildings":
 			for b in G.buildings:
-				if is_target_satisfy(b, &"", name, category):
+				if is_target_satisfy(b, &"", name, family, category):
 					ret.append(b)
 			for d in G.building_datas.datas:
-				if is_target_satisfy(d, &"", name, category):
+				if is_target_satisfy(d, &"", name, family, category):
 					ret.append(d.dummy)
 	return ret
+
+func get_family() -> String:
+	return family
+
+func get_category() -> String:
+	return ""
 
 func apply_target(caster, t, lv : int, m : ModifierTarget):
 	if m.target_attribute == &"spells":
@@ -104,21 +117,21 @@ func revert_target(caster, t, m : ModifierTarget):
 func apply(caster, targets : Array, lv : int):
 	for m in modifiers:
 		if targets.is_empty():
-			for t in get_targets(m.target_type, m.target_name, m.target_category):
+			for t in get_targets(m.target_type, m.target_name, m.target_family, m.target_category):
 				apply_target(caster, t, lv, m)
 		else:
 			for t in targets:
-				if is_target_satisfy(t, m.target_type, m.target_name, m.target_category):
+				if is_target_satisfy(t, m.target_type, m.target_name, m.target_family, m.target_category):
 					apply_target(caster, t, lv, m)
 
 func revert(caster, targets : Array):
 	for m in modifiers:
 		if targets.is_empty():
-			for t in get_targets(m.target_type, m.target_name, m.target_category):
+			for t in get_targets(m.target_type, m.target_name, m.target_family, m.target_category):
 				revert_target(caster, t, m)
 		else:
 			for t in targets:
-				if is_target_satisfy(t, m.target_type, m.target_name, m.target_category):
+				if is_target_satisfy(t, m.target_type, m.target_name, m.target_family, m.target_category):
 					revert_target(caster, t, m)
 
 func get_display_name():
