@@ -77,6 +77,7 @@ var prerequisites_changed : bool = false
 @onready var statictics_ui : UiStatistics = $/root/Main/%Statistics
 @onready var debug_ui : UiDebug = $/root/Main/%Debug
 @onready var messages_ui : Control = $/root/Main/%Messages
+@onready var tool_sp : Sprite2D = $/root/Main/CanvasLayer/Control/Tool
 @onready var step_timer : Timer = $/root/Main/StepTimer
 @onready var refresh_timer : Timer = $/root/Main/RefreshTimer
 
@@ -90,6 +91,8 @@ const money_add_pb = preload("uid://bqaudcrbr7upt")
 const money_cost_pb = preload("uid://dqk8ycrd2jyfx")
 const message_pb = preload("uid://c320tp1w3ujru")
 const error_message_pb = preload("uid://lvedrc62tume")
+
+var touch_mode : int = 0
 
 func cube_to_offset(c : Vector3i) -> Vector2i:
 	var col = c.x
@@ -295,6 +298,12 @@ func enable_warehouse():
 		return
 	warehouse_enable = true
 	warehouse_ui.show()
+
+func change_touch_mode(v : int):
+	touch_mode = v
+	if v == 1:
+		hover_ui.timer.stop()
+	hover_ui.update()
 
 func get_ui_pos(obj):
 	match obj.type_name:
@@ -844,15 +853,16 @@ func update_board_size():
 
 func select_item(id : int):
 	selecting_item = id
-	block_controls("Cancel")
-	var item_data = item_datas.datas[id]
-	var tex = board_ui.get_tile_texture(item_data.image_id)
-	Input.set_custom_mouse_cursor(tex, Input.CURSOR_ARROW, Vector2(8.0, 8.0))
+	if id != -1:
+		var item_data = item_datas.datas[id]
+		var tex = board_ui.get_tile_texture(item_data.image_id)
+		tool_sp.texture = tex
+	else:
+		tool_sp.texture = null
 
 func cancel_selct_item():
 	selecting_item = -1
-	Input.set_custom_mouse_cursor(null)
-	unblock_controls()
+	tool_sp.texture = null
 
 func _ready() -> void:
 	holes.resize(board_width)
@@ -962,65 +972,6 @@ func _ready() -> void:
 		if t.init_lv > 0:
 			t.add_points(t.init_lv)
 	
-	block_ui.gui_input.connect(func(event: InputEvent):
-		if selecting_item != -1:
-			if event is InputEventMouseButton:
-				if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-					cancel_selct_item()
-	)
-	
-	board_ui.content.mouse_entered.connect(func():
-		hover_ui.timer.start()
-	)
-	board_ui.content.mouse_exited.connect(func():
-		hover_ui.timer.stop()
-		hover_ui.set_text("")
-	)
-	board_ui.content.gui_input.connect(func(event: InputEvent):
-		if selecting_item != -1:
-			if event is InputEventMouseButton:
-				if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-					if !caves_locked:
-						var mpos = board_ui.tilemap.get_local_mouse_position()
-						var coord = board_ui.tilemap.local_to_map(mpos)
-						var ok = false
-						if caves.has(coord):
-							if cells[coord].is_empty():
-								ok = true
-						else:
-							var dist = 10000.0
-							for c in offset_adjacents(coord):
-								if caves.has(c) && cells[c].is_empty():
-									var d = board_ui.tilemap.map_to_local(c).distance_to(mpos)
-									if d < dist:
-										dist = d
-										coord = c
-										ok = true
-						if ok:
-							if place_item(warehouse_find_item(selecting_item), coord):
-								cancel_selct_item()
-		else:
-			if event is InputEventMouseButton:
-				if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
-					var mpos = board_ui.tilemap.get_local_mouse_position()
-					var coord = board_ui.tilemap.local_to_map(mpos)
-					if debug_ui.click_clear_enable:
-						for c in offset_within(coord, debug_ui.click_clear_range):
-							if is_valid_coord(c):
-								destroy_cell(c)
-					if debug_ui.click_spawn_enable:
-						var cell = cells[coord]
-						if cell.gem:
-							cell.gem = null
-						if cell.item:
-							cell.item = null
-						var i = Item.new()
-						i.setup(debug_ui.click_spawn_id)
-						cell.item = i
-						i.coord = coord
-						board_items.append(i)
-	)
-	
 	step_timer.timeout.connect(step)
 	refresh_timer.timeout.connect(board_ui.refresh_board)
 
@@ -1047,7 +998,7 @@ func _input(event: InputEvent) -> void:
 				elif event.keycode == KEY_F3:
 					for i in 100:
 						step()
-	elif event is InputEventMouseButton:
-		if selecting_item != -1:
-			if event.is_pressed() && event.button_index == MOUSE_BUTTON_RIGHT:
-				cancel_selct_item()
+
+func _process(delta: float) -> void:
+	if selecting_item != -1:
+		tool_sp.position = vfx.get_global_mouse_position()

@@ -5,6 +5,8 @@ class_name UiHover
 @export var txt : Label
 @export var timer : Timer
 
+var coord : Vector2i = Vector2i(-1, -1)
+
 func set_text(text : String):
 	txt.text = text
 	if text.is_empty():
@@ -12,16 +14,9 @@ func set_text(text : String):
 	else:
 		self.show()
 
-func get_value_str(v : int, col : int):
-	var ret = "%d" % v
-	var inc = G.get_value_increase(col)
-	if inc > 0:
-		ret += "+%d" % inc
-	return ret 
-
-func update_hover():
+func update():
 	var mouse_pos = G.board_ui.tilemap.get_local_mouse_position()
-	var coord = G.board_ui.tilemap.local_to_map(mouse_pos)
+	coord = G.board_ui.tilemap.local_to_map(mouse_pos)
 	
 	var text = ""
 	if G.is_valid_coord(coord):
@@ -31,7 +26,9 @@ func update_hover():
 		if g:
 			text += "Gem of %s" % str(G.Colors.find_key(g.color))
 			text += "\nDurability: %d/%d" % [g.durability, g.get_attr(&"max_durability")]
-			text += "\nValue: %s" % get_value_str(g.get_attr(&"value"), g.color)
+			var val = g.get_attr(&"value")
+			var val_inc = G.get_value_increase(g.color)
+			text += "\nValue: %s" % ("%d" % val if val_inc == 0 else "%d+%d" % [val, val_inc])
 		if i:
 			text += i.get_display_name()
 			text += "\n" + i.get_description(-1)
@@ -41,6 +38,10 @@ func update_hover():
 					text += "Unknown"
 				else:
 					text += "Cave"
+		G.board_ui.hover_frame.position = G.board_ui.get_pos([coord])
+		G.board_ui.hover_frame.show()
+	else:
+		G.board_ui.hover_frame.hide()
 	set_text(text)
 	
 	var cc = G.offset_to_cube(coord)
@@ -54,4 +55,4 @@ func update_hover():
 	G.debug_ui.matched_text.text = matched_text.trim_prefix("\n")
 
 func _ready() -> void:
-	timer.timeout.connect(update_hover)
+	timer.timeout.connect(update)

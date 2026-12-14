@@ -64,10 +64,6 @@ static func get_targets(type_name : StringName, name : String = "", family : Str
 			for i in G.board_items:
 				if is_target_satisfy(i, &"", name, family, category):
 					ret.append(i)
-			for g in G.warehouse_items:
-				for i in g:
-					if is_target_satisfy(i, &"", name, family, category):
-						ret.append(i)
 			for d in G.item_datas.datas:
 				if is_target_satisfy(d.dummy, &"", name, family, category):
 					ret.append(d.dummy)

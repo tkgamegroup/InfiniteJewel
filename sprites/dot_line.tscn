@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://8rysalfe1j6g"]
+
+[ext_resource type="Texture2D" uid="uid://d2hdih567glps" path="res://images/dot.png" id="1_j51ik"]
+
+[node name="Line" type="Line2D" unique_id=1583556901]
+texture_repeat = 2
+width = 3.0
+texture = ExtResource("1_j51ik")
+texture_mode = 1

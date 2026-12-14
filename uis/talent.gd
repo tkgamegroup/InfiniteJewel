@@ -5,6 +5,7 @@ class_name UiTalent
 @export var frame : PanelContainer
 @export var button : TextureButton
 @export var txt : Label
+@export var buy_button : Button
 
 var talent : Talent
 
@@ -29,32 +30,50 @@ func grant():
 	update_txt()
 	button.mouse_entered.emit()
 
+func buy():
+	if !talent.is_max_lv():
+		if talent.is_prerequisites_met():
+			if G.cost_money(talent.next_lv_cost()):
+				grant()
+			else:
+				G.add_message("Not enough money", true)
+		else:
+			G.add_message("Prerequisite not granted or not enough spent points", true)
+
+func get_hover_text():
+	var text = "%s (%d/%d):\n" % [talent.name, talent.lv, talent.max_lv]
+	if talent.lv > 0:
+		text += talent.get_description(talent.lv)
+	if !talent.is_max_lv():
+		if talent.lv > 0:
+			text += "\nNext:\n"
+		text += talent.get_description(talent.lv + 1)
+		if !talent.costs.is_empty():
+			text += "\nCost: %d" % talent.next_lv_cost()
+	return text
+
 func _ready() -> void:
 	update_txt()
 	
 	button.texture_normal = G.spell_frames.get_frame_texture(&"default", talent.spell.image_id)
 	button.mouse_entered.connect(func():
-		var text = "%s (%d/%d):\n" % [talent.name, talent.lv, talent.max_lv]
-		if talent.lv > 0:
-			text += talent.get_description(talent.lv)
-		if !talent.is_max_lv():
-			if talent.lv > 0:
-				text += "\nNext:\n"
-			text += talent.get_description(talent.lv + 1)
-			if !talent.costs.is_empty():
-				text += "\nCost: %d" % talent.next_lv_cost()
-		G.hover_ui.set_text(text)
+		if G.touch_mode == 0:
+			G.hover_ui.set_text(get_hover_text())
 	)
 	button.mouse_exited.connect(func():
 		G.hover_ui.set_text("")
+		if G.touch_mode == 0:
+			buy_button.hide()
+		else:
+			buy_button.hide.call_deferred()
 	)
 	button.pressed.connect(func():
-		if !talent.is_max_lv():
-			if talent.is_prerequisites_met():
-				if G.cost_money(talent.next_lv_cost()):
-					grant()
-				else:
-					G.add_message("Not enough money", true)
-			else:
-				G.add_message("Prerequisite not granted or not enough spent points", true)
+		if G.touch_mode == 0:
+			buy()
+		else:
+			buy_button.show()
+			G.hover_ui.set_text(get_hover_text())
+	)
+	buy_button.pressed.connect(func():
+		buy()
 	)

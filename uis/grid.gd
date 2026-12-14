@@ -14,4 +14,4 @@ func _draw() -> void:
 	for i in num:
 		var col = i % columns
 		var row = i / columns
-		draw_rect(Rect2(size * Vector2(col, row), size), Color(1.0, 1.0, 1.0, 0.5), false, 1.0)
+		draw_rect(Rect2(size * Vector2(col, row) - Vector2(hgap * 0.5, vgap * 0.5), size), Color(1.0, 1.0, 1.0, 0.5), false, 1.0)

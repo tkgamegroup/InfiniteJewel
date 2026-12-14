@@ -7,6 +7,7 @@ class_name UiBoard
 @export var content : Control
 @export var watch_dragger : Control
 @export var area_unlock_text : Label
+@export var hover_frame : Sprite2D
 var watch_dragging : bool = false
 var watch_dragger_offset : float
 var status_sps : Array[AnimatedSprite2D]
@@ -90,6 +91,61 @@ func get_tile_texture(id):
 	return tilemap.tile_set.get_source(id).texture
 
 func _ready() -> void:
+	content.mouse_entered.connect(func():
+		if G.touch_mode == 0:
+			G.hover_ui.timer.start()
+		G.tool_sp.show()
+	)
+	content.mouse_exited.connect(func():
+		if G.touch_mode == 0:
+			G.hover_ui.timer.stop()
+		G.hover_ui.update()
+		G.tool_sp.hide()
+	)
+	content.gui_input.connect(func(event: InputEvent):
+		if G.selecting_item != -1:
+			if event is InputEventMouseButton:
+				if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
+					if !G.caves_locked:
+						var mpos = tilemap.get_local_mouse_position()
+						var coord = tilemap.local_to_map(mpos)
+						var ok = false
+						if G.caves.has(coord):
+							if G.cells[coord].is_empty():
+								ok = true
+						else:
+							var dist = 10000.0
+							for c in G.offset_adjacents(coord):
+								if G.caves.has(c) && G.cells[c].is_empty():
+									var d = tilemap.map_to_local(c).distance_to(mpos)
+									if d < dist:
+										dist = d
+										coord = c
+										ok = true
+						if ok:
+							G.place_item(G.warehouse_find_item(G.selecting_item), coord)
+		else:
+			if event is InputEventMouseButton:
+				if event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
+					G.hover_ui.update()
+					var coord = G.hover_ui.coord
+					if G.debug_ui.click_clear_enable:
+						for c in G.offset_within(coord, G.debug_ui.click_clear_range):
+							if G.is_valid_coord(c):
+								G.destroy_cell(c)
+					if G.debug_ui.click_spawn_enable:
+						var cell = G.cells[coord]
+						if cell.gem:
+							cell.gem = null
+						if cell.item:
+							cell.item = null
+						var i = Item.new()
+						i.setup(G.debug_ui.click_spawn_id)
+						cell.item = i
+						i.coord = coord
+						G.board_items.append(i)
+	)
+	
 	scroller.get_v_scroll_bar().value_changed.connect(func(v):
 		var bar = scroller.get_v_scroll_bar()
 		var aligned = floor(v / 16.0) * 16.0

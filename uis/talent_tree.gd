@@ -10,7 +10,7 @@ const slot_size = Vector2(42, 69)
 const max_columns = 5
 const hgap = 48.0
 const vgap = 24.0
-const line_pb = preload("res://sprites/direct_line.tscn")
+const line_pb = preload("uid://8rysalfe1j6g")
 
 func slot_center(row : int, column : int):
 	return Vector2(column, row) * (slot_size + Vector2(hgap, vgap)) + slot_size * Vector2(0.5, 0.3)

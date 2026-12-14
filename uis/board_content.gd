@@ -4,13 +4,13 @@ func draw_watch():
 	var tilemap = G.board_ui.tilemap
 	var p0 = tilemap.map_to_local(Vector2i(0, G.watch_start.y))
 	p0 -= Vector2(8.0, 8.0 - tilemap.position.y)
-	var p1 = tilemap.map_to_local(Vector2i(G.board_width + 2, G.watch_end.y))
+	var p1 = tilemap.map_to_local(Vector2i(G.board_width + 3, G.watch_end.y))
 	p1 -= Vector2(0.0, 8.0 - tilemap.position.y)
 	var rect = Rect2(p0, p1 - p0)
 	draw_rect(rect, Color(1.0, 1.0, 0.0, 0.4))
 	
 	var dragger = G.board_ui.watch_dragger
-	dragger.position = Vector2(p1.x - 32.0, (p0.y + p1.y - 16.0) * 0.5)
+	dragger.position = Vector2(p1.x - 32.0, (p0.y + p1.y - 32.0) * 0.5)
 
 func draw_unlock():
 	var tilemap = G.board_ui.tilemap
@@ -35,7 +35,7 @@ func draw_detections():
 		if d[0] != -1:
 			var p0 = tilemap.map_to_local(Vector2i(G.board_width + 4 + i, 0))
 			var p1 = tilemap.map_to_local(Vector2i(0, d[0]))
-			p0.y = -tilemap.position.y
+			p0.y = 0
 			p1.x = p0.x
 			p0.x -= 4.0
 			p1.x += 4.0

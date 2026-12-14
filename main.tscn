@@ -27,7 +27,13 @@
 [ext_resource type="Texture2D" uid="uid://bckvx02dvg2mj" path="res://images/emerald.png" id="19_htxhm"]
 [ext_resource type="Script" uid="uid://dgcu1uiyd6oxd" path="res://uis/debug.gd" id="20_getpj"]
 [ext_resource type="Script" uid="uid://biw3gxo5m33hp" path="res://uis/statistics.gd" id="21_d13ii"]
+[ext_resource type="Texture2D" uid="uid://ck5egklqvwaw2" path="res://images/outline.png" id="21_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bakej0wpssbdn" path="res://images/dragger_hover.png" id="21_seu75"]
 [ext_resource type="Script" uid="uid://ctltj40cr4phx" path="res://uis/visual_effects.gd" id="22_ryguw"]
+[ext_resource type="Script" uid="uid://dh2qm76bfba0l" path="res://uis/toolbar.gd" id="24_4k2k6"]
+[ext_resource type="Script" uid="uid://d38kns0qy4lwj" path="res://uis/grid.gd" id="24_htxhm"]
+[ext_resource type="PackedScene" uid="uid://ddno2ameayof3" path="res://uis/icon.tscn" id="25_jq2sk"]
+[ext_resource type="Script" uid="uid://c1ttb5mlvw1fd" path="res://uis/system.gd" id="28_kq58d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
 texture = ExtResource("2_272bh")
@@ -160,7 +166,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Board" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=619510278 node_paths=PackedStringArray("scroller", "tilemap", "content", "watch_dragger", "area_unlock_text")]
+[node name="Board" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=619510278 node_paths=PackedStringArray("scroller", "tilemap", "content", "watch_dragger", "area_unlock_text", "hover_frame")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -170,6 +176,7 @@ tilemap = NodePath("ScrollContainer/Content/TileMap")
 content = NodePath("ScrollContainer/Content")
 watch_dragger = NodePath("ScrollContainer/Content/WatchDragger")
 area_unlock_text = NodePath("ScrollContainer/Content/AreaUnlockText")
+hover_frame = NodePath("ScrollContainer/Content/Hover")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Control/HBoxContainer/Board" unique_id=700748220]
 layout_mode = 1
@@ -190,11 +197,12 @@ script = ExtResource("2_ycdy4")
 tile_set = SubResource("TileSet_0xm2m")
 
 [node name="WatchDragger" type="TextureButton" parent="CanvasLayer/Control/HBoxContainer/Board/ScrollContainer/Content" unique_id=1327628301]
-custom_minimum_size = Vector2(32, 16)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 texture_normal = ExtResource("15_82xsv")
+texture_hover = ExtResource("21_seu75")
 stretch_mode = 5
 
 [node name="AreaUnlockText" type="Label" parent="CanvasLayer/Control/HBoxContainer/Board/ScrollContainer/Content" unique_id=2094173873]
@@ -206,6 +214,10 @@ text = "Clear to unlock new area
 100% remaining"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Hover" type="Sprite2D" parent="CanvasLayer/Control/HBoxContainer/Board/ScrollContainer/Content" unique_id=944320193]
+visible = false
+texture = ExtResource("21_qsp4k")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Board" unique_id=324491200]
 layout_mode = 1
@@ -238,10 +250,66 @@ theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
 [node name="Text" type="Label" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer/Hover/MarginContainer" unique_id=860818878]
+custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/Board/MarginContainer/Hover" unique_id=1038241998]
 wait_time = 0.1
+
+[node name="Toolbar" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/Board" unique_id=271247731 node_paths=PackedStringArray("list", "timer")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 16
+script = ExtResource("24_4k2k6")
+list = NodePath("GridContainer")
+timer = NodePath("Timer")
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar" unique_id=1993793643]
+layout_mode = 2
+columns = 10
+script = ExtResource("24_htxhm")
+
+[node name="Icon" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=822693971 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon2" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=760455972 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon3" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=1879805930 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon4" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=495203174 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon5" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=908446945 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon6" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=250791425 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon7" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=1492023855 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon8" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=1779821624 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon9" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=795208932 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Icon10" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar/GridContainer" unique_id=1199860135 instance=ExtResource("25_jq2sk")]
+layout_mode = 2
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Control/HBoxContainer/Board/Toolbar" unique_id=872800380]
+wait_time = 0.1
+autostart = true
 
 [node name="ControlPanel" type="Control" parent="CanvasLayer/Control/HBoxContainer" unique_id=1832389217]
 unique_name_in_owner = true
@@ -460,10 +528,17 @@ layout_mode = 2
 [node name="Button" type="Button" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/Statistics" unique_id=303901173]
 layout_mode = 2
 
-[node name="System" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer" unique_id=269777062]
+[node name="System" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer" unique_id=269777062 node_paths=PackedStringArray("touch_check")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
+script = ExtResource("28_kq58d")
+touch_check = NodePath("CheckBox")
 metadata/_tab_index = 2
+
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System" unique_id=1155342114]
+layout_mode = 2
+text = "Touch Mode"
 
 [node name="Debug" type="FoldableContainer" parent="CanvasLayer/Control/HBoxContainer/ControlPanel/TabContainer/System" unique_id=1994131737 node_paths=PackedStringArray("coord_text", "matched_text", "metrics_text", "click_clear_check", "click_clear_range_spin", "click_spawn_check", "click_spawn_option", "key_change_color_check", "fast_produce_check", "infinite_money_check", "auto_watch_check", "auto_place_check", "manual_check", "timer")]
 unique_name_in_owner = true
@@ -619,6 +694,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("22_ryguw")
+
+[node name="Tool" type="Sprite2D" parent="CanvasLayer/Control" unique_id=616520488]
+visible = false
 
 [node name="StepTimer" type="Timer" parent="." unique_id=1020722935]
 wait_time = 0.1

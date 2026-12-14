@@ -2,20 +2,47 @@
 
 [ext_resource type="Script" uid="uid://brxepjg7l48ia" path="res://uis/icon.gd" id="1_0ye6g"]
 
-[node name="Icon" type="Panel" unique_id=822693971 node_paths=PackedStringArray("button", "number")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ye6g"]
+bg_color = Color(0.3137255, 0.3137255, 0.3137255, 0.49803922)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwtov"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[node name="Icon" type="Panel" unique_id=822693971 node_paths=PackedStringArray("frame", "tex_rect", "lb_lt", "lb_rb")]
 self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(36, 36)
 offset_right = 36.0
 offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ye6g")
 script = ExtResource("1_0ye6g")
-button = NodePath("TextureButton")
-number = NodePath("Label")
+frame = NodePath("frame")
+tex_rect = NodePath("Texture")
+lb_lt = NodePath("Label2")
+lb_rb = NodePath("Label")
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=734403528]
+[node name="Texture" type="TextureRect" parent="." unique_id=929748565]
 layout_mode = 0
 offset_right = 36.0
 offset_bottom = 36.0
+mouse_filter = 2
 stretch_mode = 5
+
+[node name="frame" type="Panel" parent="." unique_id=1778703099]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwtov")
 
 [node name="Label" type="Label" parent="." unique_id=1662207683]
 visible = false
@@ -32,3 +59,13 @@ grow_vertical = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
+
+[node name="Label2" type="Label" parent="." unique_id=2062007495]
+visible = false
+layout_mode = 1
+offset_right = 10.0
+offset_bottom = 23.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 12
+text = "1"
